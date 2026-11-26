@@ -664,7 +664,9 @@ function RecentApps() {
 // page reads nothing of it and hears only its { holospace } reports and its theme request, from that frame alone.
 const SHELL = new URL("https://hologram-technologies.github.io/holospace-shell/space.html");
 const STORE = "https://uor-foundation.github.io/prism-app-store/";
-const INDEX = "https://registry.uor.foundation/index/";
+// The Prism registry (UOR-Foundation/prism-registry): every app made with `npx prism-code@latest init`, rebuilt from
+// source, verified and addressed by BLAKE3. Same origin as this page, so no connect-src change.
+const INDEX = "https://uor-foundation.github.io/prism-registry/index/";
 type Listed = { name: string; address: string; owner: string; purpose: string; fingerprint: string; live?: string; holo: { sha256: string; url: string }; examples: { passed: number; total: number } };
 type Space = { name?: string; address?: string; link?: string; verdict?: "wait" | "good" | "bad"; label?: string; ide?: "none" | "closed" | "open" };
 const spaceAtom = atom<Space>({});
