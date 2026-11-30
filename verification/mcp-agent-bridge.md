@@ -56,7 +56,7 @@ tests check:
 4. a forged, stale or replayed call is passed as unsigned, an unknown tool as index 9, and none runs;
 5. offline is passed as such.
 
-`mcp_agent_bridge_fa_97` in `crates/conformance/tests/mcp_agent_bridge.rs` runs it and requires exactly five
+`mcp_agent_bridge_fa_97` in `crates/conformance/tests/in_tab_kernel_verdict.rs` runs it, through the Node runner it shares with FA-93 and FA-95, and requires exactly five
 passes.
 
 **Interop.** The real bridge (`createBridge`, Node crypto) was run against this adapter code (WebCrypto) over a
