@@ -130,7 +130,9 @@ fn mcp_tool_grant_fa_96() {
 
 /// The named test of `studio/tools/in_tab_kernel_verdict.test.mjs` passed, asked of the guest Studio pins.
 fn pinned_guest_passes(name: &str) {
-    node_test_passes("in_tab_kernel_verdict", |l| l.starts_with("ok ") && l.ends_with(name));
+    node_test_passes("in_tab_kernel_verdict", |l| {
+        l.starts_with("ok ") && l.ends_with(name)
+    });
 }
 
 /// `FA-97`: Opened with #mcp, Studio lets an agent act through foundry-mcp-bridge on the visitor's computer: the bridge's key is granted once by the visitor's own confirmation, each call is verified as signed, fresh and unseen before Foundry's Prism kernel decides it, nothing runs without the kernel's ok, and every answer is signed by the page's own key, which the bridge pins
@@ -150,5 +152,8 @@ fn node_test_passes(file: &str, wanted: impl Fn(&str) -> bool) {
         .output()
         .expect("the locked SDK supplies Node");
     let report = String::from_utf8_lossy(&output.stdout);
-    assert!(output.status.success() && report.lines().any(wanted), "{report}");
+    assert!(
+        output.status.success() && report.lines().any(wanted),
+        "{report}"
+    );
 }
