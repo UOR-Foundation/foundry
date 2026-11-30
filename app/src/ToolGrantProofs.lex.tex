@@ -1,0 +1,474 @@
+\begin{lexlean}{ToolGrantProofs}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\importmodule{ToolGrant}
+\title{Boolean}
+\begin{semanticmodule}
+definition{
+  name: breaksCallOnlyWhenGranted,
+  parameters: [
+    granted : Nat,
+    live : Nat,
+    signed : Nat,
+    bound : Nat,
+    scoped : Nat,
+    need : Nat,
+    allowed : Nat,
+    offline : Nat
+  ],
+  result: Bool,
+  body: ((not (granted =? 1)) && ((ToolGrant::callCode granted live signed bound scoped need allowed offline) =? 0))
+}
+
+theorem{
+  name: callOnlyWhenGrantedHolds,
+  parameters: [
+    granted : Nat,
+    live : Nat,
+    signed : Nat,
+    bound : Nat,
+    scoped : Nat,
+    need : Nat,
+    allowed : Nat,
+    offline : Nat
+  ],
+  statement: ((breaksCallOnlyWhenGranted granted live signed bound scoped need allowed offline) = false),
+  proof: linear_arithmetic{definitions: [ToolGrant::callCode, breaksCallOnlyWhenGranted]},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: breaksCallOnlyWhileGrantLive,
+  parameters: [
+    granted : Nat,
+    live : Nat,
+    signed : Nat,
+    bound : Nat,
+    scoped : Nat,
+    need : Nat,
+    allowed : Nat,
+    offline : Nat
+  ],
+  result: Bool,
+  body: ((not (live =? 1)) && ((ToolGrant::callCode granted live signed bound scoped need allowed offline) =? 0))
+}
+
+theorem{
+  name: callOnlyWhileGrantLiveHolds,
+  parameters: [
+    granted : Nat,
+    live : Nat,
+    signed : Nat,
+    bound : Nat,
+    scoped : Nat,
+    need : Nat,
+    allowed : Nat,
+    offline : Nat
+  ],
+  statement: ((breaksCallOnlyWhileGrantLive granted live signed bound scoped need allowed offline) = false),
+  proof: linear_arithmetic{definitions: [ToolGrant::callCode, breaksCallOnlyWhileGrantLive]},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: breaksCallOnlySigned,
+  parameters: [
+    granted : Nat,
+    live : Nat,
+    signed : Nat,
+    bound : Nat,
+    scoped : Nat,
+    need : Nat,
+    allowed : Nat,
+    offline : Nat
+  ],
+  result: Bool,
+  body: ((not (signed =? 1)) && ((ToolGrant::callCode granted live signed bound scoped need allowed offline) =? 0))
+}
+
+theorem{
+  name: callOnlySignedHolds,
+  parameters: [
+    granted : Nat,
+    live : Nat,
+    signed : Nat,
+    bound : Nat,
+    scoped : Nat,
+    need : Nat,
+    allowed : Nat,
+    offline : Nat
+  ],
+  statement: ((breaksCallOnlySigned granted live signed bound scoped need allowed offline) = false),
+  proof: linear_arithmetic{definitions: [ToolGrant::callCode, breaksCallOnlySigned]},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: breaksCallOnlyByBoundKey,
+  parameters: [
+    granted : Nat,
+    live : Nat,
+    signed : Nat,
+    bound : Nat,
+    scoped : Nat,
+    need : Nat,
+    allowed : Nat,
+    offline : Nat
+  ],
+  result: Bool,
+  body: ((not (bound =? 1)) && ((ToolGrant::callCode granted live signed bound scoped need allowed offline) =? 0))
+}
+
+theorem{
+  name: callOnlyByBoundKeyHolds,
+  parameters: [
+    granted : Nat,
+    live : Nat,
+    signed : Nat,
+    bound : Nat,
+    scoped : Nat,
+    need : Nat,
+    allowed : Nat,
+    offline : Nat
+  ],
+  statement: ((breaksCallOnlyByBoundKey granted live signed bound scoped need allowed offline) = false),
+  proof: linear_arithmetic{definitions: [ToolGrant::callCode, breaksCallOnlyByBoundKey]},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: breaksCallOnlyInScope,
+  parameters: [
+    granted : Nat,
+    live : Nat,
+    signed : Nat,
+    bound : Nat,
+    scoped : Nat,
+    need : Nat,
+    allowed : Nat,
+    offline : Nat
+  ],
+  result: Bool,
+  body: ((not (scoped =? 1)) && ((ToolGrant::callCode granted live signed bound scoped need allowed offline) =? 0))
+}
+
+theorem{
+  name: callOnlyInScopeHolds,
+  parameters: [
+    granted : Nat,
+    live : Nat,
+    signed : Nat,
+    bound : Nat,
+    scoped : Nat,
+    need : Nat,
+    allowed : Nat,
+    offline : Nat
+  ],
+  statement: ((breaksCallOnlyInScope granted live signed bound scoped need allowed offline) = false),
+  proof: linear_arithmetic{definitions: [ToolGrant::callCode, breaksCallOnlyInScope]},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: breaksCallNeverBeyondGrant,
+  parameters: [
+    granted : Nat,
+    live : Nat,
+    signed : Nat,
+    bound : Nat,
+    scoped : Nat,
+    need : Nat,
+    allowed : Nat,
+    offline : Nat
+  ],
+  result: Bool,
+  body: ((allowed <? need) && ((ToolGrant::callCode granted live signed bound scoped need allowed offline) =? 0))
+}
+
+theorem{
+  name: callNeverBeyondGrantHolds,
+  parameters: [
+    granted : Nat,
+    live : Nat,
+    signed : Nat,
+    bound : Nat,
+    scoped : Nat,
+    need : Nat,
+    allowed : Nat,
+    offline : Nat
+  ],
+  statement: ((breaksCallNeverBeyondGrant granted live signed bound scoped need allowed offline) = false),
+  proof: linear_arithmetic{definitions: [ToolGrant::callCode, breaksCallNeverBeyondGrant]},
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksCallNeverNetworkOffline,
+  parameters: [
+    granted : Nat,
+    live : Nat,
+    signed : Nat,
+    bound : Nat,
+    scoped : Nat,
+    need : Nat,
+    allowed : Nat,
+    offline : Nat
+  ],
+  result: Bool,
+  body: (((need =? 2) && (offline =? 1)) && ((ToolGrant::callCode granted live signed bound scoped need allowed offline) =? 0))
+}
+
+theorem{
+  name: callNeverNetworkOfflineHolds,
+  parameters: [
+    granted : Nat,
+    live : Nat,
+    signed : Nat,
+    bound : Nat,
+    scoped : Nat,
+    need : Nat,
+    allowed : Nat,
+    offline : Nat
+  ],
+  statement: ((breaksCallNeverNetworkOffline granted live signed bound scoped need allowed offline) = false),
+  proof: linear_arithmetic{definitions: [ToolGrant::callCode, breaksCallNeverNetworkOffline]},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: breaksGrantOnlyByOwner,
+  parameters: [owner : Nat, live : Nat, consent : Nat, effect : Nat],
+  result: Bool,
+  body: ((not (owner =? 1)) && ((ToolGrant::grantCode owner live consent effect) =? 0))
+}
+
+theorem{
+  name: grantOnlyByOwnerHolds,
+  parameters: [owner : Nat, live : Nat, consent : Nat, effect : Nat],
+  statement: ((breaksGrantOnlyByOwner owner live consent effect) = false),
+  proof: linear_arithmetic{definitions: [ToolGrant::grantCode, breaksGrantOnlyByOwner]},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: breaksGrantOnlyInLiveSession,
+  parameters: [owner : Nat, live : Nat, consent : Nat, effect : Nat],
+  result: Bool,
+  body: ((not (live =? 1)) && ((ToolGrant::grantCode owner live consent effect) =? 0))
+}
+
+theorem{
+  name: grantOnlyInLiveSessionHolds,
+  parameters: [owner : Nat, live : Nat, consent : Nat, effect : Nat],
+  statement: ((breaksGrantOnlyInLiveSession owner live consent effect) = false),
+  proof: linear_arithmetic{definitions: [ToolGrant::grantCode, breaksGrantOnlyInLiveSession]},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: breaksGrantOnlyWithConsent,
+  parameters: [owner : Nat, live : Nat, consent : Nat, effect : Nat],
+  result: Bool,
+  body: ((not (consent =? 1)) && ((ToolGrant::grantCode owner live consent effect) =? 0))
+}
+
+theorem{
+  name: grantOnlyWithConsentHolds,
+  parameters: [owner : Nat, live : Nat, consent : Nat, effect : Nat],
+  statement: ((breaksGrantOnlyWithConsent owner live consent effect) = false),
+  proof: linear_arithmetic{definitions: [ToolGrant::grantCode, breaksGrantOnlyWithConsent]},
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: breaksRevokeNeverRefusedToOwner,
+  parameters: [owner : Nat],
+  result: Bool,
+  body: ((owner =? 1) && (not ((ToolGrant::revokeCode owner) =? 0)))
+}
+
+theorem{
+  name: revokeNeverRefusedToOwnerHolds,
+  parameters: [owner : Nat],
+  statement: ((breaksRevokeNeverRefusedToOwner owner) = false),
+  proof: linear_arithmetic{definitions: [ToolGrant::revokeCode, breaksRevokeNeverRefusedToOwner]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: grantWords_callReadOnlyAllowed,
+  parameters: [],
+  statement: ((ToolGrant::grantAnswer (cons 1 (cons 0 (cons 1 (cons 1 (cons 1 (cons 1 (cons 1 (cons 0 (cons 1 (cons 0 (nil Nat)))))))))))) = 0x6f6b),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: grantWords_callNetworkOnlineAllowed,
+  parameters: [],
+  statement: ((ToolGrant::grantAnswer (cons 1 (cons 0 (cons 1 (cons 1 (cons 1 (cons 1 (cons 1 (cons 2 (cons 2 (cons 0 (nil Nat)))))))))))) = 0x6f6b),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: grantWords_callNotGrantedRefused,
+  parameters: [],
+  statement: ((ToolGrant::grantAnswer (cons 1 (cons 0 (cons 0 (cons 1 (cons 1 (cons 1 (cons 1 (cons 0 (cons 2 (cons 0 (nil Nat)))))))))))) = 0x746f6f6c4e6f744772616e746564),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: grantWords_callFactTwoIsNo,
+  parameters: [],
+  statement: ((ToolGrant::grantAnswer (cons 1 (cons 0 (cons 2 (cons 1 (cons 1 (cons 1 (cons 1 (cons 0 (cons 2 (cons 0 (nil Nat)))))))))))) = 0x746f6f6c4e6f744772616e746564),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: grantWords_callRevokedRefused,
+  parameters: [],
+  statement: ((ToolGrant::grantAnswer (cons 1 (cons 0 (cons 1 (cons 0 (cons 1 (cons 1 (cons 1 (cons 0 (cons 2 (cons 0 (nil Nat)))))))))))) = 0x6772616e745265766f6b6564),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: grantWords_callUnsignedRefused,
+  parameters: [],
+  statement: ((ToolGrant::grantAnswer (cons 1 (cons 0 (cons 1 (cons 1 (cons 0 (cons 1 (cons 1 (cons 0 (cons 2 (cons 0 (nil Nat)))))))))))) = 0x63616c6c556e7369676e6564),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: grantWords_callKeyNotBoundRefused,
+  parameters: [],
+  statement: ((ToolGrant::grantAnswer (cons 1 (cons 0 (cons 1 (cons 1 (cons 1 (cons 0 (cons 1 (cons 0 (cons 2 (cons 0 (nil Nat)))))))))))) = 0x63616c6c4b65794e6f74426f756e64),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: grantWords_callOutOfScopeRefused,
+  parameters: [],
+  statement: ((ToolGrant::grantAnswer (cons 1 (cons 0 (cons 1 (cons 1 (cons 1 (cons 1 (cons 0 (cons 0 (cons 2 (cons 0 (nil Nat)))))))))))) = 0x746f6f6c4f75744f6653636f7065),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: grantWords_callBeyondGrantRefused,
+  parameters: [],
+  statement: ((ToolGrant::grantAnswer (cons 1 (cons 0 (cons 1 (cons 1 (cons 1 (cons 1 (cons 1 (cons 2 (cons 1 (cons 0 (nil Nat)))))))))))) = 0x6566666563744265796f6e644772616e74),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: grantWords_callUnknownEffectRefused,
+  parameters: [],
+  statement: ((ToolGrant::grantAnswer (cons 1 (cons 0 (cons 1 (cons 1 (cons 1 (cons 1 (cons 1 (cons 3 (cons 3 (cons 0 (nil Nat)))))))))))) = 0x6566666563744265796f6e644772616e74),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: grantWords_callNetworkOfflineRefused,
+  parameters: [],
+  statement: ((ToolGrant::grantAnswer (cons 1 (cons 0 (cons 1 (cons 1 (cons 1 (cons 1 (cons 1 (cons 2 (cons 2 (cons 1 (nil Nat)))))))))))) = 0x6e6574776f726b526566757365644f66666c696e65),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: grantWords_callReadOnlyOffline,
+  parameters: [],
+  statement: ((ToolGrant::grantAnswer (cons 1 (cons 0 (cons 1 (cons 1 (cons 1 (cons 1 (cons 1 (cons 0 (cons 0 (cons 1 (nil Nat)))))))))))) = 0x6f6b),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: grantWords_grantOwnerAllowed,
+  parameters: [],
+  statement: ((ToolGrant::grantAnswer (cons 1 (cons 1 (cons 1 (cons 1 (cons 1 (cons 2 (nil Nat)))))))) = 0x6f6b),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: grantWords_grantNotOwnerRefused,
+  parameters: [],
+  statement: ((ToolGrant::grantAnswer (cons 1 (cons 1 (cons 0 (cons 1 (cons 1 (cons 1 (nil Nat)))))))) = 0x6772616e744e6f744f776e6572),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: grantWords_grantExpiredSessionRefused,
+  parameters: [],
+  statement: ((ToolGrant::grantAnswer (cons 1 (cons 1 (cons 1 (cons 0 (cons 1 (cons 1 (nil Nat)))))))) = 0x6772616e7453657373696f6e45787069726564),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: grantWords_grantWithoutConsentRefused,
+  parameters: [],
+  statement: ((ToolGrant::grantAnswer (cons 1 (cons 1 (cons 1 (cons 1 (cons 0 (cons 1 (nil Nat)))))))) = 0x6772616e74576974686f7574436f6e73656e74),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: grantWords_grantUnknownEffectRefused,
+  parameters: [],
+  statement: ((ToolGrant::grantAnswer (cons 1 (cons 1 (cons 1 (cons 1 (cons 1 (cons 3 (nil Nat)))))))) = 0x6566666563744265796f6e644772616e74),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: grantWords_revokeOwnerAllowed,
+  parameters: [],
+  statement: ((ToolGrant::grantAnswer (cons 1 (cons 2 (cons 1 (nil Nat))))) = 0x6f6b),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: grantWords_revokeNotOwnerRefused,
+  parameters: [],
+  statement: ((ToolGrant::grantAnswer (cons 1 (cons 2 (cons 0 (nil Nat))))) = 0x6772616e744e6f744f776e6572),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: grantWords_wrongVersionMalformed,
+  parameters: [],
+  statement: ((ToolGrant::grantAnswer (cons 2 (cons 0 (cons 1 (cons 1 (cons 1 (cons 1 (cons 1 (cons 0 (cons 0 (cons 0 (nil Nat)))))))))))) = 0x6d616c666f726d65644772616e7452657175657374),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: grantWords_trailingWordMalformed,
+  parameters: [],
+  statement: ((ToolGrant::grantAnswer (cons 1 (cons 2 (cons 1 (cons 0 (nil Nat)))))) = 0x6d616c666f726d65644772616e7452657175657374),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: grantWords_unknownKindMalformed,
+  parameters: [],
+  statement: ((ToolGrant::grantAnswer (cons 1 (cons 3 (cons 1 (nil Nat))))) = 0x6d616c666f726d65644772616e7452657175657374),
+  proof: reflexivity{},
+  axioms: []
+}
+\end{semanticmodule}
+\end{lexlean}

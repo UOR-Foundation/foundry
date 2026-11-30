@@ -1,0 +1,67 @@
+\begin{lexlean}{ToolGrant}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\importmodule{WorkProtocol}
+\importmodule{CompositionProtocol}
+\title{Boolean}
+\begin{semanticmodule}
+definition{
+  name: callCode,
+  parameters: [
+    granted : Nat,
+    live : Nat,
+    signed : Nat,
+    bound : Nat,
+    scoped : Nat,
+    need : Nat,
+    allowed : Nat,
+    offline : Nat
+  ],
+  result: Nat,
+  body: (if (not (granted =? 1)) then 1 else (if (not (live =? 1)) then 2 else (if (not (signed =? 1)) then 3 else (if (not (bound =? 1)) then 4 else (if (not (scoped =? 1)) then 5 else (if ((2 <? need) || (allowed <? need)) then 6 else (if ((need =? 2) && (offline =? 1)) then 7 else 0)))))))
+}
+
+definition{
+  name: grantCode,
+  parameters: [owner : Nat, live : Nat, consent : Nat, effect : Nat],
+  result: Nat,
+  body: (if (not (owner =? 1)) then 8 else (if (not (live =? 1)) then 9 else (if (not (consent =? 1)) then 10 else (if (2 <? effect) then 6 else 0))))
+}
+
+definition{
+  name: revokeCode,
+  parameters: [owner : Nat],
+  result: Nat,
+  body: (if (not (owner =? 1)) then 8 else 0)
+}
+
+definition{
+  name: grantEncode,
+  parameters: [code : Nat],
+  result: Bytes,
+  body: (if (code =? 0) then 0x6f6b else (if (code =? 1) then 0x746f6f6c4e6f744772616e746564 else (if (code =? 2) then 0x6772616e745265766f6b6564 else (if (code =? 3) then 0x63616c6c556e7369676e6564 else (if (code =? 4) then 0x63616c6c4b65794e6f74426f756e64 else (if (code =? 5) then 0x746f6f6c4f75744f6653636f7065 else (if (code =? 6) then 0x6566666563744265796f6e644772616e74 else (if (code =? 7) then 0x6e6574776f726b526566757365644f66666c696e65 else (if (code =? 8) then 0x6772616e744e6f744f776e6572 else (if (code =? 9) then 0x6772616e7453657373696f6e45787069726564 else (if (code =? 10) then 0x6772616e74576974686f7574436f6e73656e74 else 0x6d616c666f726d65644772616e7452657175657374)))))))))))
+}
+
+definition{
+  name: grantAnswer,
+  parameters: [words : (List Nat)],
+  result: Bytes,
+  body: (if ((WorkProtocol::word words 0) =? 1) then (if (((WorkProtocol::word words 1) =? 0) && ((prim length words : Nat) =? 10)) then (grantEncode (callCode (WorkProtocol::word words 2) (WorkProtocol::word words 3) (WorkProtocol::word words 4) (WorkProtocol::word words 5) (WorkProtocol::word words 6) (WorkProtocol::word words 7) (WorkProtocol::word words 8) (WorkProtocol::word words 9))) else (if (((WorkProtocol::word words 1) =? 1) && ((prim length words : Nat) =? 6)) then (grantEncode (grantCode (WorkProtocol::word words 2) (WorkProtocol::word words 3) (WorkProtocol::word words 4) (WorkProtocol::word words 5))) else (if (((WorkProtocol::word words 1) =? 2) && ((prim length words : Nat) =? 3)) then (grantEncode (revokeCode (WorkProtocol::word words 2))) else 0x6d616c666f726d65644772616e7452657175657374))) else 0x6d616c666f726d65644772616e7452657175657374)
+}
+
+definition{
+  name: dispatchGrant,
+  parameters: [bytes : Bytes],
+  result: Bytes,
+  body: (if (128 <? (prim length bytes : Nat)) then 0x6772616e7452657175657374546f6f4c61726765 else (let decoded : CompositionProtocol::DecodedWords := (CompositionProtocol::decodeWords bytes 0 16 (nil Nat)); (if (project decoded valid) then (grantAnswer (project decoded value)) else 0x6d616c666f726d65644772616e7452657175657374))),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: grantWireBoundary,
+  parameters: [],
+  result: String,
+  body: "Requests use grant-space then lowercase little-endian uint32 hex words: version 1; the kind (0 call an MCP tool, 1 grant a tool to a server, 2 revoke a grant); then the facts, 1 for yes and any other value for no, except the effect classes (0 reads nothing outside the call, 1 writes the visitor's workspace, 2 reaches the network). Call: the visitor granted this server this tool, the grant is not revoked or expired, the request carries a signature that verifies, the signing key's full fingerprint is the one the grant names, the tool is within the grant's scope, the effect class the tool needs, the class the grant allows, and whether Foundry is offline. Grant: the asker is the Prism id that owns the workspace, its session is live, the visitor confirmed this grant in the frame's panel, and the effect class granted. Revoke: the asker owns the workspace; revocation only narrows, so nothing else is asked. The answer is ok or the first refusal: toolNotGranted, grantRevoked, callUnsigned, callKeyNotBound, toolOutOfScope, effectBeyondGrant, networkRefusedOffline, grantNotOwner, grantSessionExpired, grantWithoutConsent. Any other shape is malformedGrantRequest, and more than 128 bytes is grantRequestTooLarge. The guest does not verify signatures, hold grants or call tools: the adapter establishes each fact, and asks nothing and calls nothing when the guest gives no answer."
+}
+\end{semanticmodule}
+\end{lexlean}

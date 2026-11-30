@@ -369,6 +369,12 @@ model does not sanction.
 | --- | --- | --- |
 | `FA-31` | `build` | The editor loads only from integrity-checked locked package bytes inside the active shell closure |
 
+## mcp-tool-grant
+
+| ID | Level | Statement |
+| --- | --- | --- |
+| `FA-96` | `build` | Foundry's Prism kernel decides every MCP tool call, grant and revocation: a call proceeds only under a live grant the visitor gave that server for that tool, signed by the key whose full fingerprint the grant names, within the grant's scope and effect class, and never reaches the network offline; only the workspace's owner grants, with consent in a live session, and the owner may always revoke |
+
 ## message-linked-restoration
 
 | ID | Level | Statement |

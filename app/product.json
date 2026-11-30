@@ -329,16 +329,18 @@
     },
     {
       "name": "Effect gate",
-      "text": "No origin fetches, infers or stores without a grant record, and a denial wins.",
+      "text": "No origin fetches, infers or stores without a grant record, and a denial wins; an MCP tool is called only under a grant its owner gave with consent, signed by the key the grant names, within the grant's scope and effect class, and never reaches the network offline.",
       "ids": [
         "FK-05",
         "FK-06",
         "FK-07",
         "FK-08",
-        "FK-09"
+        "FK-09",
+        "FA-96"
       ],
       "calls": [
-        "ForgeKernel::gateAllows"
+        "ForgeKernel::gateAllows",
+        "ToolGrant::dispatchGrant"
       ],
       "registry": [],
       "components": [
@@ -350,7 +352,11 @@
         "ForgeKernelProofs::noRecordNoFetchHolds",
         "ForgeKernelProofs::denyWinsHolds",
         "ForgeKernelProofs::outsideForgeNeedsGrantHolds",
-        "ForgeKernelProofs::previewNoNetworkWithoutGrantHolds"
+        "ForgeKernelProofs::previewNoNetworkWithoutGrantHolds",
+        "ToolGrantProofs::callOnlyByBoundKeyHolds",
+        "ToolGrantProofs::callNeverBeyondGrantHolds",
+        "ToolGrantProofs::grantOnlyWithConsentHolds",
+        "ToolGrantProofs::grantWords_callUnsignedRefused"
       ]
     },
     {

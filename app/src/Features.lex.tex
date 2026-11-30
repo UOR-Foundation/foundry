@@ -21,6 +21,8 @@
 \importmodule{RoutingProtocol}
 \importmodule{RuleJudge}
 \importmodule{SemanticRouter}
+\importmodule{ToolGrant}
+\importmodule{ToolGrantProofs}
 \importmodule{VersionPreview}
 \importmodule{VersionPreviewProtocol}
 \importmodule{WorkOwnership}
@@ -151,6 +153,34 @@ definition{
 }
 
 definition{
+  name: acceptToolGrantProofsCallOnlyByBoundKeyHolds,
+  parameters: [],
+  result: String,
+  body: "ToolGrantProofs::callOnlyByBoundKeyHolds"
+}
+
+definition{
+  name: acceptToolGrantProofsCallNeverBeyondGrantHolds,
+  parameters: [],
+  result: String,
+  body: "ToolGrantProofs::callNeverBeyondGrantHolds"
+}
+
+definition{
+  name: acceptToolGrantProofsGrantOnlyWithConsentHolds,
+  parameters: [],
+  result: String,
+  body: "ToolGrantProofs::grantOnlyWithConsentHolds"
+}
+
+definition{
+  name: acceptToolGrantProofsGrantWordsCallUnsignedRefused,
+  parameters: [],
+  result: String,
+  body: "ToolGrantProofs::grantWords_callUnsignedRefused"
+}
+
+definition{
   name: testFK05,
   parameters: [],
   result: String,
@@ -183,6 +213,13 @@ definition{
   parameters: [],
   result: String,
   body: "crates/conformance/tests/forge_kernel.rs::forge_kernel_fk_09"
+}
+
+definition{
+  name: testFA96,
+  parameters: [],
+  result: String,
+  body: "crates/conformance/tests/in_tab_kernel_verdict.rs::mcp_tool_grant_fa_96"
 }
 
 definition{
@@ -1561,7 +1598,7 @@ definition{
   name: featureEffectGate,
   parameters: [],
   result: Foundation.Arch::Feature,
-  body: (record Foundation.Arch::Feature {statement := "Effect gate (FK-05, FK-06, FK-07, FK-08, FK-09): No origin fetches, infers or stores without a grant record, and a denial wins.", calls := (cons "ForgeKernel::gateAllows" (nil String)), acceptance := (cons "Features::acceptForgeKernelProofsNoRecordOnlyForgeHolds" (cons "Features::acceptForgeKernelProofsNoRecordNoFetchHolds" (cons "Features::acceptForgeKernelProofsDenyWinsHolds" (cons "Features::acceptForgeKernelProofsOutsideForgeNeedsGrantHolds" (cons "Features::acceptForgeKernelProofsPreviewNoNetworkWithoutGrantHolds" (cons "Features::testFK05" (cons "Features::testFK06" (cons "Features::testFK07" (cons "Features::testFK08" (cons "Features::testFK09" (nil String)))))))))))})
+  body: (record Foundation.Arch::Feature {statement := "Effect gate (FK-05, FK-06, FK-07, FK-08, FK-09, FA-96): No origin fetches, infers or stores without a grant record, and a denial wins; an MCP tool is called only under a grant its owner gave with consent, signed by the key the grant names, within the grant's scope and effect class, and never reaches the network offline.", calls := (cons "ForgeKernel::gateAllows" (cons "ToolGrant::dispatchGrant" (nil String))), acceptance := (cons "Features::acceptForgeKernelProofsNoRecordOnlyForgeHolds" (cons "Features::acceptForgeKernelProofsNoRecordNoFetchHolds" (cons "Features::acceptForgeKernelProofsDenyWinsHolds" (cons "Features::acceptForgeKernelProofsOutsideForgeNeedsGrantHolds" (cons "Features::acceptForgeKernelProofsPreviewNoNetworkWithoutGrantHolds" (cons "Features::acceptToolGrantProofsCallOnlyByBoundKeyHolds" (cons "Features::acceptToolGrantProofsCallNeverBeyondGrantHolds" (cons "Features::acceptToolGrantProofsGrantOnlyWithConsentHolds" (cons "Features::acceptToolGrantProofsGrantWordsCallUnsignedRefused" (cons "Features::testFK05" (cons "Features::testFK06" (cons "Features::testFK07" (cons "Features::testFK08" (cons "Features::testFK09" (cons "Features::testFA96" (nil String))))))))))))))))})
 }
 
 definition{
