@@ -125,7 +125,7 @@ fn mcp_tool_grant_fa_96() {
         k.contains("ToolGrant::dispatchGrant (sliceOf value 6") && k.contains("(grantAcceptance))")
     );
     assert_eq!(words, k.matches("request := 0x6772616e7420").count());
-    assert!(words >= 22 && p.matches("Holds,").count() == 11);
+    assert!(words >= 23 && p.matches("Holds,").count() == 11);
 }
 
 /// The named test of `studio/tools/in_tab_kernel_verdict.test.mjs` passed, asked of the guest Studio pins.

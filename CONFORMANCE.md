@@ -369,6 +369,12 @@ model does not sanction.
 | --- | --- | --- |
 | `FA-31` | `build` | The editor loads only from integrity-checked locked package bytes inside the active shell closure |
 
+## mcp-agent-bridge
+
+| ID | Level | Statement |
+| --- | --- | --- |
+| `FA-97` | `build` | Opened with #mcp, Studio lets an agent act through foundry-mcp-bridge on the visitor's computer: the bridge's key is granted once by the visitor's own confirmation, each call is verified as signed, fresh and unseen before Foundry's Prism kernel decides it, nothing runs without the kernel's ok, and every answer is signed by the page's own key, which the bridge pins |
+
 ## mcp-tool-grant
 
 | ID | Level | Statement |

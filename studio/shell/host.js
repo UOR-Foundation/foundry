@@ -2317,3 +2317,46 @@ void (async () => {
   await listen();
   setInterval(() => syncChannels.forEach(offerSync), 30000);
 })().catch(() => {});
+// ---- an agent at work (FA-97). Opened with #mcp, Foundry meets foundry-mcp-bridge on this computer (ws://127.0.0.1:7357), whose
+// key the visitor grants once by their own confirmation. Each call is verified here and decided by the kernel (`grant `, FA-96)
+// before the handler it names runs; this page signs every answer with its own key, which the bridge pins. #mcp=revoke ends grants.
+const MCP_TOOLS = [["foundry_list_apps", () => handlers.get("list-apps")()], ["foundry_read_app", (a) => handlers.get("get-app")(a.app)], ["foundry_read_file", (a) => handlers.get("read-app-file")({ appId: a.app, filePath: a.path })], ["foundry_list_versions", (a) => handlers.get("list-versions")({ appId: a.app })], ["foundry_edit_file", (a) => handlers.get("edit-app-file")({ appId: a.app, filePath: a.path, content: a.content })], ["foundry_publish", (a) => handlers.get("holo:publish")({ appId: a.app })]];
+if (/(^|[#&])mcp\b/.test(location.hash)) void (async () => {
+  const canon = (v) => Array.isArray(v) ? `[${v.map(canon).join(",")}]` : v && typeof v === "object" ? `{${Object.keys(v).sort().map((k) => `${JSON.stringify(k)}:${canon(v[k])}`).join(",")}}` : JSON.stringify(v ?? null);
+  const signed = (kind, body) => enc.encode(`foundry/mcp-bridge/1\n${kind}\n${canon(body)}`), b64u = (b) => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""), unb64u = (s) => Uint8Array.from(atob(String(s).replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+  const P256 = { name: "ECDSA", namedCurve: "P-256" }, SHA = { name: "ECDSA", hash: "SHA-256" }, subtle = crypto.subtle, seen = new Map();
+  const ask = (...w) => kernelReady.then((k) => k.ask("grant " + [1, ...w].map((n) => [0, 8, 16, 24].map((s) => ((n >>> s) & 255).toString(16).padStart(2, "0")).join("")).join("")));
+  const owner = await inference.workspace().then(() => 1, () => 0), frame = await inference.prismFrame(), live = () => +(frame.account?.expires > Date.now()), hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
+  const grants = (await keys("refs")).filter((k) => typeof k === "string" && k.startsWith("mcp:grant:"));
+  if (/mcp=revoke/.test(location.hash)) { for (const k of grants) if ((await ask(2, owner)) === "ok") await put("refs", k, { ...(await get("refs", k)), revoked: true }); return inference.tell("mcpRevoked"); }
+  let mine = await get("refs", "mcp:key");
+  if (!mine) { const k = await subtle.generateKey(P256, true, ["sign", "verify"]); mine = { jwk: await subtle.exportKey("jwk", k.privateKey), raw: b64u(await subtle.exportKey("raw", k.publicKey)) }; await put("refs", "mcp:key", mine); }
+  const priv = await subtle.importKey("jwk", mine.jwk, P256, false, ["sign"]), sign = async (kind, body) => b64u(await subtle.sign(SHA, priv, signed(kind, body)));
+  const ws = new WebSocket("ws://127.0.0.1:7357");
+  let bridge = null, grant = null;
+  ws.onmessage = async ({ data }) => {
+    const m = JSON.parse(data);
+    if (m.t === "key" && !bridge) {
+      const raw = unb64u(m.key), fp = hex(await subtle.digest("SHA-256", raw));
+      bridge = { key: await subtle.importKey("raw", raw, P256, false, ["verify"]), fp };
+      grant = await get("refs", "mcp:grant:" + fp);
+      if (!grant) {
+        const consent = confirm(`Let the MCP bridge on this computer act on your Foundry apps?\n\nIts key: ${fp.match(/.{8}/g).join(" ")}\nCompare it with the key the bridge prints before you agree.`), allowed = consent && confirm("Also let it publish apps? Publishing reaches the network.") ? 2 : 1;
+        if ((await ask(1, owner, live(), +consent, allowed)) !== "ok") return ws.close();
+        await put("refs", "mcp:grant:" + fp, (grant = { fp, tools: [0, 1, 2, 3, 4, 5], allowed, revoked: false }));
+      }
+      const hello = { tabKey: mine.raw, bridge: fp, nonce: hex(crypto.getRandomValues(new Uint8Array(16))), at: Date.now() };
+      ws.send(JSON.stringify({ t: "hello", ...hello, sig: await sign("hello", hello) }));
+    } else if (m.t === "call" && bridge) {
+      const body = { id: m.id, tool: m.tool, args: m.args, nonce: m.nonce, at: m.at }, now = Date.now();
+      for (const [n, t] of seen) if (now - t > 60000) seen.delete(n);
+      const fresh = /^[0-9a-f]{32}$/.test(m.nonce) && Math.abs(now - m.at) <= 60000 && !seen.has(m.nonce) && seen.set(m.nonce, now);
+      const verified = fresh && (await subtle.verify(SHA, bridge.key, unb64u(m.sig), signed("call", body)).catch(() => false)), tool = MCP_TOOLS.findIndex(([name]) => name === m.tool);
+      // Bound is 1 by construction: the grant was found by the fingerprint of the very key that verified the call.
+      const answer = await ask(0, 1, +!grant.revoked, +verified, 1, +grant.tools.includes(tool), tool < 0 ? 9 : tool, grant.allowed, +!navigator.onLine);
+      let out = { id: m.id, call: m.nonce, ok: false, content: null, reason: answer };
+      if (answer === "ok") try { out = { ...out, ok: true, reason: null, content: JSON.parse(JSON.stringify((await MCP_TOOLS[tool][1](m.args ?? {})) ?? null)) }; } catch (error) { out.reason = "toolFailed: " + (error?.message ?? error); }
+      ws.send(JSON.stringify({ t: "result", ...out, sig: await sign("result", out) }));
+    }
+  };
+})().catch(() => {});

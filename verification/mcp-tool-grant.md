@@ -38,7 +38,21 @@ states the wire.
 - 1: writes the visitor's workspace.
 - 2: reaches the network.
 
-A tool may not need a class above the one its grant allows, and nothing above 2 exists.
+**Tools.** The kernel holds the table (`toolEffect`), so a caller never names a class:
+
+| Tool | Name | Class |
+| --- | --- | --- |
+| 0 | `foundry_list_apps` | 0 |
+| 1 | `foundry_read_app` | 0 |
+| 2 | `foundry_read_file` | 0 |
+| 3 | `foundry_list_versions` | 0 |
+| 4 | `foundry_edit_file` | 1 |
+| 5 | `foundry_publish` | 2 |
+
+Any other tool is class 3, which no grant allows. A tool may not need a class above the one its grant allows.
+
+**Signed.** The `signed` fact means the signature verifies over a fresh request: its nonce is unseen and its time
+is within a minute.
 
 ## Evidence
 
@@ -50,7 +64,7 @@ A tool may not need a class above the one its grant allows, and nothing above 2 
 - A grant is made only by the owner, only in a live session, and only with consent.
 - The owner's revocation is never refused.
 
-**Twenty-two `grantWords_` theorems.** Lean proves each by evaluation, and each is also an acceptance vector the
+**Twenty-three `grantWords_` theorems.** Lean proves each by evaluation, and each is also an acceptance vector the
 compiled guest replays (`grantAcceptance`, between `workspaceAcceptance` and `previewAcceptance`). They cover:
 
 - every answer;
@@ -75,8 +89,8 @@ vectors to each other and to dispatch:
 - It does not call tools.
 
 The adapter establishes each fact (`verification/verdant-interop-design.md`, module 1). If no guest answer
-arrives, the adapter neither calls nor stores. No Studio code asks `grant ` yet. The renderer's `mcp:*` channels
-stay `unavailable` until an MCP client exists, as R4 requires.
+arrives, the adapter neither calls nor stores. Studio asks `grant ` through the tab adapter (FA-97, `verification/mcp-agent-bridge.md`). The renderer's `mcp:*`
+channels, Foundry as an MCP client, stay `unavailable` until that client exists, as R4 requires.
 
 ## Planted defects
 
@@ -103,7 +117,7 @@ Run on 2026-11-30 in the SDK image pinned by `prismpm.lock`
 
 **Command.** `cargo test --locked -p repo-conformance --test in_tab_kernel_verdict mcp_tool_grant_fa_96`
 
-**Diagnostic.** `assertion left == right failed, left: 22, right: 21` at `in_tab_kernel_verdict.rs:127`.
+**Diagnostic.** `assertion left == right failed, left: 22, right: 21 (run before the tool table, when there were 22 vectors)` at `in_tab_kernel_verdict.rs:127`.
 
 **Restored.** `test result: ok. 1 passed`.
 

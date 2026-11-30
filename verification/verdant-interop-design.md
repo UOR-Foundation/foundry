@@ -1,7 +1,7 @@
 # VerdantUI interop applied to Foundry
 
-Status: design, plus a first increment (`FA-96`, `verification/mcp-tool-grant.md`). Nothing here beyond FA-96 is
-implemented or claimed.
+Status: design, plus two increments: `FA-96` (`verification/mcp-tool-grant.md`) and the tab adapter `FA-97`
+(`verification/mcp-agent-bridge.md`). Nothing here beyond them is implemented or claimed.
 
 Source pattern: afflom/VerdantUI at its single public commit, read on 2026-11-30. Target: this repository at
 `de1e829`.
@@ -156,9 +156,8 @@ The adapter must establish each fact before it passes the fact as a word:
 Failing closed is the adapter's duty, because the guest cannot see its own absence. If no guest answer arrives,
 the adapter makes no call and stores no grant.
 
-Not yet done: the adapter, and moving the `mcp:*` channels from `unavailable`. Doing that before an MCP client
-exists would break R4 (nothing stubbed). It is the next change, and it must delete at least as many non-Prism
-lines as it adds.
+The adapter is FA-97. Not yet done: moving the `mcp:*` channels from `unavailable`. Doing that before an MCP
+client exists would break R4 (nothing stubbed).
 
 ### 2. Contribution admission (design)
 
@@ -286,6 +285,6 @@ private". The fix is in-tab proving, which Foundry is moving to (`studio/shell/p
 | Step | What |
 | --- | --- |
 | 1 | FA-96 `grant ` (this branch) |
-| 2 | Tab adapter: WebSocket client, signature checks, pairing panel, `grant ` before each call |
+| 2 | FA-97 tab adapter: WebSocket client, signature checks, `grant ` before each call (consent by `confirm`, not yet a panel) |
 | 3 | Vendor `UorMcp` and move tool decoding into the kernel; the bridge forwards frames |
 | 4 | Client direction: new work; neither repository has a client role |

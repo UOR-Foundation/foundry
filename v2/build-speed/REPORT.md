@@ -1,5 +1,7 @@
 # Prism holo build speed: report
 
+> The scripts under `bench/` were retired on 2026-11-30 to make room for the MCP tab adapter (FA-97, Foundry's non-Prism line budget). They remain in git at `de1e8292`: `git show de1e8292:v2/build-speed/bench/verify.sh`.
+
 Date: 2026-11-12. SDK image `ghcr.io/uor-foundation/prismpm-sdk-candidate@sha256:cd3b47d7…` (SDK 0.3.0, Lean 4.32.1), as `prismpm.lock` pins it.
 Machine: Windows 11, Docker in WSL Ubuntu, 12 CPUs, 14 GB, 4 GB swap (2.3 GB in use).
 The machine was never quiet. Every run had other work beside it that I did not start and did not stop: another session's `Laws.lean` diagnostic until about 02:15, a `lexlean verify` and `xtask check-production-export` of `~/src/MCP`, and LexLean Rust builds of another project. Load average 3 to 9; each run's log records it at start and end.

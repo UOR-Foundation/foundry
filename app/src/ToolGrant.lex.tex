@@ -6,6 +6,13 @@
 \title{Boolean}
 \begin{semanticmodule}
 definition{
+  name: toolEffect,
+  parameters: [tool : Nat],
+  result: Nat,
+  body: (if (tool <? 4) then 0 else (if (tool =? 4) then 1 else (if (tool =? 5) then 2 else 3)))
+}
+
+definition{
   name: callCode,
   parameters: [
     granted : Nat,
@@ -13,12 +20,12 @@ definition{
     signed : Nat,
     bound : Nat,
     scoped : Nat,
-    need : Nat,
+    tool : Nat,
     allowed : Nat,
     offline : Nat
   ],
   result: Nat,
-  body: (if (not (granted =? 1)) then 1 else (if (not (live =? 1)) then 2 else (if (not (signed =? 1)) then 3 else (if (not (bound =? 1)) then 4 else (if (not (scoped =? 1)) then 5 else (if ((2 <? need) || (allowed <? need)) then 6 else (if ((need =? 2) && (offline =? 1)) then 7 else 0)))))))
+  body: (if (not (granted =? 1)) then 1 else (if (not (live =? 1)) then 2 else (if (not (signed =? 1)) then 3 else (if (not (bound =? 1)) then 4 else (if (not (scoped =? 1)) then 5 else (if (allowed <? (toolEffect tool)) then 6 else (if (((toolEffect tool) =? 2) && (offline =? 1)) then 7 else 0)))))))
 }
 
 definition{
@@ -61,7 +68,7 @@ definition{
   name: grantWireBoundary,
   parameters: [],
   result: String,
-  body: "Requests use grant-space then lowercase little-endian uint32 hex words: version 1; the kind (0 call an MCP tool, 1 grant a tool to a server, 2 revoke a grant); then the facts, 1 for yes and any other value for no, except the effect classes (0 reads nothing outside the call, 1 writes the visitor's workspace, 2 reaches the network). Call: the visitor granted this server this tool, the grant is not revoked or expired, the request carries a signature that verifies, the signing key's full fingerprint is the one the grant names, the tool is within the grant's scope, the effect class the tool needs, the class the grant allows, and whether Foundry is offline. Grant: the asker is the Prism id that owns the workspace, its session is live, the visitor confirmed this grant in the frame's panel, and the effect class granted. Revoke: the asker owns the workspace; revocation only narrows, so nothing else is asked. The answer is ok or the first refusal: toolNotGranted, grantRevoked, callUnsigned, callKeyNotBound, toolOutOfScope, effectBeyondGrant, networkRefusedOffline, grantNotOwner, grantSessionExpired, grantWithoutConsent. Any other shape is malformedGrantRequest, and more than 128 bytes is grantRequestTooLarge. The guest does not verify signatures, hold grants or call tools: the adapter establishes each fact, and asks nothing and calls nothing when the guest gives no answer."
+  body: "Requests use grant-space then lowercase little-endian uint32 hex words: version 1; the kind (0 call an MCP tool, 1 grant a tool to a server, 2 revoke a grant); then the facts, 1 for yes and any other value for no, except the effect classes (0 reads nothing outside the call, 1 writes the visitor's workspace, 2 reaches the network). Call: the visitor granted this server this tool, the grant is not revoked or expired, the request carries a fresh signature that verifies (its nonce unseen, its time within a minute), the signing key's full fingerprint is the one the grant names, the tool is within the grant's scope, the tool (0 list apps, 1 read an app, 2 read a file, 3 list versions, 4 edit a file, 5 publish; toolEffect gives its effect class, and any other tool is class 3, which no grant allows), the class the grant allows, and whether Foundry is offline. Grant: the asker is the Prism id that owns the workspace, its session is live, the visitor confirmed this grant in the frame's panel, and the effect class granted. Revoke: the asker owns the workspace; revocation only narrows, so nothing else is asked. The answer is ok or the first refusal: toolNotGranted, grantRevoked, callUnsigned, callKeyNotBound, toolOutOfScope, effectBeyondGrant, networkRefusedOffline, grantNotOwner, grantSessionExpired, grantWithoutConsent. Any other shape is malformedGrantRequest, and more than 128 bytes is grantRequestTooLarge. The guest does not verify signatures, hold grants or call tools: the adapter establishes each fact, and asks nothing and calls nothing when the guest gives no answer."
 }
 \end{semanticmodule}
 \end{lexlean}
