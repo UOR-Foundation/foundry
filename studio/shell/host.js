@@ -2360,3 +2360,114 @@ if (/(^|[#&])mcp\b/.test(location.hash)) void (async () => {
     }
   };
 })().catch(() => {});
+// ---- the screen lock (FA-99). Lock covers Foundry with a top-layer dialog, as Windows' lock screen does: the time over the
+// page, blurred; any key, click or tap shows who is signed in, and the passkey bound to their Prism ID on this device (Windows
+// Hello, Face ID, a fingerprint) unlocks it. The passkey's record is kept sealed to the Prism ID, so no other ID's key and no
+// edited record counts. The kernel (`lock `, FA-98) decides each lock, idle and unlock from the facts established here; with
+// no answer Lock is not offered, and a screen already locked stays locked. Proportions are the golden section: the group's
+// centre at 38.2% of the height, sizes and gaps on Fibonacci steps (13, 21, 34, 89, 144), motion at 233 and 377 ms.
+self.__foundryLock = (() => {
+  const LOCKED = "foundry:locked", P256 = { name: "ECDSA", namedCurve: "P-256" }, SHA = { name: "ECDSA", hash: "SHA-256" }, subtle = crypto.subtle;
+  const b64u = (b) => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""), unb64u = (s) => Uint8Array.from(atob(String(s).replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+  const ask = (...w) => kernelReady.then((k) => k.ask("lock " + [1, ...w].map((n) => [0, 8, 16, 24].map((s) => ((n >>> s) & 255).toString(16).padStart(2, "0")).join("")).join(""))).catch(() => null);
+  const ready = ask(0).then((a) => a === "locked"), frame = inference.prismFrame(), record = () => get("refs", "lock:passkey").catch(() => null);
+  const ua = navigator.userAgent, how = /Windows/.test(ua) ? "Windows Hello" : /iPhone|iPad/.test(ua) ? "Face ID" : /Mac/.test(ua) ? "Touch ID" : /Android/.test(ua) ? "your fingerprint or face" : "your passkey";
+  const SAY = { unlockNoPasskey: "This device's passkey is not the one your Prism ID keeps.", unlockNotPresent: "Your device did not see you. Try again.", unlockNotVerified: `${how} did not verify you. Try again.`, unlockWrongChallenge: "That approval was for something else. Try again.", unlockAssertionInvalid: "That passkey's signature did not check. Try again.", unlockChallengeStale: "That took too long. Try again." };
+  let ui = null, last = Date.now();
+  // A WebAuthn signature is DER; WebCrypto verifies r || s.
+  const raw = (der) => { const out = new Uint8Array(64); let i = 2; for (const at of [0, 32]) { const n = der[i + 1], v = der.subarray(i + 2, i + 2 + n).slice(-32); out.set(v, at + 32 - v.length); i += 2 + n; } return out; };
+  async function facts(rec, a, challenge, at) {
+    const data = new Uint8Array(a.response.authenticatorData), client = new Uint8Array(a.response.clientDataJSON), c = JSON.parse(dec.decode(client)), rp = new Uint8Array(await subtle.digest("SHA-256", enc.encode(location.hostname)));
+    const bound = +!!(rec && rec.prism === (await frame).account?.id && rec.id === b64u(a.rawId));
+    const asked = +(c.type === "webauthn.get" && c.challenge === b64u(challenge) && c.origin === location.origin && rp.every((x, i) => x === data[i]));
+    let valid = 0;
+    try { const key = await subtle.importKey("spki", unb64u(rec.spki), P256, false, ["verify"]), signed = new Uint8Array([...data, ...new Uint8Array(await subtle.digest("SHA-256", client))]); valid = +(await subtle.verify(SHA, key, raw(new Uint8Array(a.response.signature)), signed)); } catch {}
+    return [bound, data[32] & 1, (data[32] >> 2) & 1, asked, valid, +(Date.now() - at < 120000)];
+  }
+  // The first lock binds a passkey to the Prism ID on this device: platform only, so it is this device's own Hello or biometrics.
+  async function bind() {
+    const f = await frame, id = f.account?.id, name = await f.details().then((d) => d?.name, () => null);
+    if (!id) return null;
+    const cred = await navigator.credentials.create({ publicKey: { rp: { id: location.hostname, name: "Foundry" }, user: { id: enc.encode(id).slice(0, 64), name: `Prism ID ${id.slice(0, 8)}`, displayName: name || "Prism ID" }, challenge: crypto.getRandomValues(new Uint8Array(32)), pubKeyCredParams: [{ type: "public-key", alg: -7 }], authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required", residentKey: "preferred" }, attestation: "none", timeout: 60000 } }).catch(() => null);
+    const spki = cred?.response.getPublicKey?.();
+    if (!spki) return null;
+    const rec = { prism: id, id: b64u(cred.rawId), spki: b64u(spki) };
+    await put("refs", "lock:passkey", rec);
+    return rec;
+  }
+  const svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`, PERSON = svg(`<circle cx="12" cy="8.2" r="4"/><path d="M4.4 20.2c.9-3.9 4-6 7.6-6s6.7 2.1 7.6 6z"/>`);
+  // The look is Foundry's Appearance (Immersive, Dark, Light), chosen here as on any screen and kept for the visitor sealed to their
+  // Prism ID (`ui:appearance`), so it comes back on every visit, wallpaper included.
+  const LOOKS = { immersive: ["Immersive", svg(`<rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="m3.6 16.6 5.1-5.1a1.6 1.6 0 0 1 2.3 0l5.6 5.6M14.2 14.5l1.5-1.5a1.6 1.6 0 0 1 2.3 0l2.4 2.4"/><circle cx="15.6" cy="9" r="1.5"/>`)], dark: ["Dark", svg(`<path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8z"/>`)], light: ["Light", svg(`<circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M5.4 18.6l1.5-1.5M17.1 6.9l1.5-1.5"/>`)] };
+  const look = () => { const r = document.documentElement.dataset; return r.holoImmersive === "on" ? "immersive" : r.holoPalette === "light" ? "light" : "dark"; };
+  addEventListener("foundry:appearance-chosen", (e) => void put("refs", "ui:appearance", e.detail).catch(() => {}));
+  void get("refs", "ui:appearance").then((s) => { if (!s) return; try { if (localStorage.getItem("holo.theme.v1") === JSON.stringify({ look: 3, ...s })) return; localStorage.setItem("holo.theme.v1", JSON.stringify({ look: 3, ...s })); } catch {} dispatchEvent(new CustomEvent("foundry:appearance-state", { detail: s })); }, () => {});
+  function build() {
+    const host = document.createElement("foundry-lock"), root = host.attachShadow({ mode: "closed" }), ease = "cubic-bezier(.2,.8,.2,1)";
+    root.innerHTML = `<style>
+dialog{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;color:#fff;background:radial-gradient(ellipse 89% 61.8% at 50% 38.2%,rgb(255 255 255/.05),rgb(0 0 0/.34));font:400 15px/1.3 "Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;user-select:none;outline:none;transition:opacity 377ms ${ease}} dialog::backdrop{background:rgb(8 10 18/.42);backdrop-filter:blur(34px) saturate(1.3);-webkit-backdrop-filter:blur(34px) saturate(1.3)} dialog.out{opacity:0}
+.wall,.glass{position:absolute;inset:0;transition:filter 610ms ${ease},transform 610ms ${ease},opacity 377ms ${ease}} .wall{background:radial-gradient(ellipse 89% 61.8% at 50% 38.2%,transparent,rgb(0 0 0/.34)),var(--holo-wallpaper,none) center/cover} .signin .wall{filter:blur(34px) saturate(1.3);transform:scale(1.089)} .glass{opacity:0;background:linear-gradient(rgb(14 16 24/.21),rgb(14 16 24/.34))} .signin .glass{opacity:1} [data-look=light] .glass{background:linear-gradient(rgb(255 255 255/.13),rgb(20 22 30/.21))}
+section{position:absolute;left:50%;top:38.2%;display:flex;flex-direction:column;align-items:center;text-align:center;transform:translate(-50%,-50%);transition:opacity 377ms ${ease},transform 377ms ${ease}} section[inert]{opacity:0;pointer-events:none} .clock[inert]{transform:translate(-50%,calc(-50% - 89px))} .who[inert]{transform:translate(-50%,calc(-50% + 21px))}
+time{font-size:clamp(89px,13.2vw,144px);font-weight:600;line-height:1;letter-spacing:-.021em;font-variant-numeric:tabular-nums;text-shadow:0 1px 21px rgb(0 0 0/.21)} .date{margin:clamp(8px,1.2vw,13px) 0 0;font-size:clamp(16px,1.9vw,21px);font-weight:600;text-shadow:0 1px 13px rgb(0 0 0/.21)}
+.avatar{display:grid;place-items:center;width:clamp(89px,11vw,144px);aspect-ratio:1;border-radius:50%;background:rgb(255 255 255/.93);box-shadow:0 8px 34px rgb(0 0 0/.21)} .avatar svg{width:61.8%;fill:#8e909a;stroke:none} h1{margin:21px 0 0;font-size:clamp(18px,1.9vw,21px);font-weight:600;letter-spacing:.01em} .prism{margin:5px 0 0;font-size:13px;opacity:.72}
+button{height:34px;border:1px solid rgb(255 255 255/.21);border-radius:5px;background:rgb(255 255 255/.13);color:inherit;font:inherit;font-size:14px;white-space:nowrap;cursor:pointer;backdrop-filter:blur(13px);transition:background 233ms} button:hover{background:rgb(255 255 255/.21)} button:focus-visible{outline:2px solid #fff;outline-offset:3px} .go{margin:34px 0 0;min-width:233px;padding:0 21px} .note{min-height:21px;margin:13px 0 0;max-width:377px;font-size:13px;opacity:.86}
+.welcome{display:none;flex-direction:column;align-items:center;margin:34px 0 0} .busy .go,.busy .note{display:none} .busy .welcome{display:flex} .welcome p{margin:21px 0 0;font-size:clamp(18px,1.9vw,21px);font-weight:500} .spin{position:relative;width:34px;height:34px} .spin i{position:absolute;inset:0;animation:orbit 2.1s cubic-bezier(.5,.15,.5,.85) infinite} .spin i::before{content:"";position:absolute;left:50%;top:0;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#fff}
+.spin i:nth-child(2){animation-delay:.089s} .spin i:nth-child(3){animation-delay:.178s} .spin i:nth-child(4){animation-delay:.267s} .spin i:nth-child(5){animation-delay:.356s} @keyframes orbit{to{transform:rotate(360deg)}}
+.theme{position:absolute;top:21px;right:21px} .pick{display:grid;place-items:center;width:34px;padding:0;border-radius:50%} svg{width:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round} .menu{position:absolute;top:42px;right:0;width:144px;padding:5px;border:1px solid rgb(255 255 255/.13);border-radius:8px;background:rgb(24 26 34/.62);backdrop-filter:blur(21px) saturate(1.3);box-shadow:0 13px 34px rgb(0 0 0/.34);transform-origin:top right;transition:opacity 233ms ${ease},transform 233ms ${ease}}
+.menu[inert]{opacity:0;transform:scale(.96) translateY(-5px)} .menu button{display:flex;align-items:center;gap:8px;width:100%;padding:0 8px;border:0;background:none} .menu button:hover{background:rgb(255 255 255/.13)} .menu [aria-checked=true]::after{content:"";width:5px;height:5px;margin-left:auto;border-radius:50%;background:#fff}
+@media (prefers-reduced-motion:reduce){dialog,section,.menu{transition:none} .spin i{animation-duration:4.2s}}
+</style><dialog aria-label="Foundry is locked" tabindex="-1"><div class="wall"></div><div class="glass"></div><div class="theme"><button class="pick" type="button" aria-haspopup="menu" aria-expanded="false"></button><div class="menu" role="menu" aria-label="Theme" inert>${Object.entries(LOOKS).map(([k, [name, icon]]) => `<button type="button" role="menuitemradio" data-theme="${k}">${icon}${name}</button>`).join("")}</div></div><section class="clock"><time></time><p class="date"></p></section><section class="who" inert><div class="avatar">${PERSON}</div><h1></h1><p class="prism"></p><button class="go" type="button"></button><p class="note" role="status"></p><div class="welcome"><div class="spin"><i></i><i></i><i></i><i></i><i></i></div><p>Welcome</p></div></section></dialog>`;
+    const $ = (s) => root.querySelector(s), dialog = $("dialog"), clock = $(".clock"), who = $(".who"), picker = $(".theme"), pick = $(".pick"), menu = $(".menu");
+    const tick = () => { const now = new Date(); $("time").textContent = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" }).formatToParts(now).filter((p) => p.type !== "dayPeriod").map((p) => p.value).join("").trim(); $(".date").textContent = now.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" }); };
+    const paint = () => { const t = look(); dialog.dataset.look = t; pick.innerHTML = LOOKS[t][1]; pick.setAttribute("aria-label", `Theme: ${LOOKS[t][0]}`); for (const b of root.querySelectorAll("[data-theme]")) b.setAttribute("aria-checked", String(b.dataset.theme === t)); };
+    const open = (on) => { menu.inert = !on; pick.setAttribute("aria-expanded", String(on)); if (on) root.querySelector(`[data-theme="${look()}"]`).focus(); };
+    const reveal = () => { if (!clock.inert) { clock.inert = true; who.inert = false; dialog.classList.add("signin"); void unlock(); } };
+    const back = () => { clock.inert = false; who.inert = true; dialog.classList.remove("signin"); $(".note").textContent = ""; };
+    pick.addEventListener("click", () => open(menu.inert));
+    for (const b of root.querySelectorAll("[data-theme]")) b.addEventListener("click", () => { dispatchEvent(new CustomEvent("foundry:appearance", { detail: b.dataset.theme })); paint(); open(false); pick.focus(); });
+    picker.addEventListener("pointerup", (e) => e.stopPropagation());
+    dialog.addEventListener("cancel", (e) => { e.preventDefault(); if (!menu.inert) { open(false); pick.focus(); } else back(); });
+    dialog.addEventListener("keydown", (e) => { if (clock.inert || e.composedPath().includes(picker) || ["Shift", "Control", "Alt", "Meta", "Escape", "Tab"].includes(e.key)) return; e.preventDefault(); reveal(); });
+    dialog.addEventListener("pointerup", (e) => { open(false); if (!clock.inert) reveal(); else if (e.target === dialog) back(); });
+    $(".go").textContent = `Unlock with ${how}`;
+    $(".go").addEventListener("click", () => void unlock());
+    document.documentElement.append(host);
+    tick(); paint();
+    const timer = setInterval(tick, 1000);
+    void frame.then(async (f) => { $("h1").textContent = (await f.details().then((d) => d?.name, () => null)) || "Prism ID"; $(".prism").textContent = f.account?.id ? `Prism ID ${f.account.id.slice(0, 8)}` : ""; });
+    return { host, dialog, who, say: (t) => { $(".note").textContent = t; }, close: () => { clearInterval(timer); host.remove(); } };
+  }
+  function show() {
+    if (ui) return;
+    try { localStorage.setItem(LOCKED, "1"); } catch {}
+    ui = build();
+    ui.dialog.showModal();
+    ui.dialog.focus(); // any key shows the sign-in, as on Windows; the selector takes keys once tabbed to
+  }
+  async function unlock() {
+    if (!ui || ui.who.classList.contains("busy")) return;
+    const rec = await record(), challenge = crypto.getRandomValues(new Uint8Array(32)), at = Date.now();
+    ui.say("");
+    const a = await navigator.credentials.get({ publicKey: { challenge, rpId: location.hostname, allowCredentials: rec ? [{ type: "public-key", id: unb64u(rec.id) }] : [], userVerification: "required", timeout: 60000 } }).catch(() => null);
+    if (!a) return ui.say(`${how} was closed. Choose Unlock to try again.`);
+    const answer = await ask(2, ...(await facts(rec, a, challenge, at)));
+    if (answer !== "unlocked") return ui.say(SAY[answer] ?? "Foundry could not check the lock, so it stays locked.");
+    ui.who.classList.add("busy");
+    const done = ui;
+    setTimeout(() => { done.dialog.classList.add("out"); setTimeout(() => { done.close(); ui = null; last = Date.now(); try { localStorage.removeItem(LOCKED); } catch {} }, 377); }, 610);
+  }
+  async function lock() {
+    if (ui || !(await ready) || (await ask(0)) !== "locked") return false;
+    const rec = await record();
+    if (!(rec && rec.prism === (await frame).account?.id) && !(await bind())) return false;
+    show();
+    return true;
+  }
+  for (const t of ["pointerdown", "keydown", "wheel", "touchstart"]) addEventListener(t, () => { last = Date.now(); }, { capture: true, passive: true });
+  addEventListener("keydown", (e) => { if (e.ctrlKey && e.altKey && !e.shiftKey && e.code === "KeyL") { e.preventDefault(); void lock(); } }, true);
+  setInterval(async () => { if (!ui && (await ready) && (await record()) && (await ask(1, Math.floor((Date.now() - last) / 1000))) === "locked") show(); }, 15000);
+  try { if (localStorage.getItem(LOCKED)) show(); } catch {}
+  return { ready, lock };
+})();
+// The menu may mount before this module runs: it hears the lock arrive.
+dispatchEvent(new Event("foundry:lock"));

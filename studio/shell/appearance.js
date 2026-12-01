@@ -120,6 +120,8 @@ function applyTheme(s) {
     } else localStorage.setItem(KEY, JSON.stringify({ look: 3, ...s }));
   } catch (e) {}
   showTheme(s);
+  // The visitor's look is theirs: host.js keeps it sealed to their Prism ID and brings it back on any visit (FA-99).
+  dispatchEvent(new CustomEvent("foundry:appearance-chosen", { detail: readTheme() }));
 }
 function showTheme(s) {
   const palette = s.palette === "light" ? "light" : "dark";
@@ -205,6 +207,9 @@ function setMode(mode) {
   if (mode === "immersive") applyTheme({ ...s, palette: "dark", immersive: true, wallpaper: s.wallpaper || WALLS[0].file });
   else applyTheme({ ...s, palette: mode, immersive: false, wallpaper: s.wallpaper || WALLS[0].file });
 }
+// The locked screen's selector chooses a look, and the visitor's kept look comes back, through the same path (host.js).
+addEventListener("foundry:appearance", (e) => setMode(e.detail));
+addEventListener("foundry:appearance-state", (e) => applyTheme(e.detail));
 
 // Search: nine landscape photos for the words, through the worker; no words, the default nine.
 let searching = null, typing = null;

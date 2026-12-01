@@ -32,7 +32,7 @@ function world(path, stored) {
   const g = {
     localStorage: { getItem: (k) => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)) },
     location, history, JSON, URL, URLSearchParams, setTimeout, clearTimeout,
-    addEventListener: (type, fn) => (listeners[type] ||= []).push(fn),
+    addEventListener: (type, fn) => (listeners[type] ||= []).push(fn), dispatchEvent: () => true, CustomEvent: class { constructor(type, init) { this.type = type; this.detail = init?.detail; } },
     MutationObserver: class { observe() {} },
     fetch: () => Promise.reject(new Error("offline")),
     document: {

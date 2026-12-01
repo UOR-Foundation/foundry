@@ -907,29 +907,38 @@
     },
     {
       "name": "Prism id",
-      "text": "The frame keeps one Prism id per visitor, stitch's, made on first touch with no sign-in; a session verifies only for its app, an active device and its time, and linking, removal and recovery are quiet panel actions over stitch's relay; the kernel opens a private workspace only for that id, decides which device's copy of each record wins, and names every refusal, and Studio keeps the visitor's work sealed to it and carries it to their other devices.",
+      "text": "The frame keeps one Prism id per visitor, stitch's, made on first touch with no sign-in; a session verifies only for its app, an active device and its time, and linking, removal and recovery are quiet panel actions over stitch's relay; the kernel opens a private workspace only for that id, decides which device's copy of each record wins, and names every refusal, and Studio keeps the visitor's work sealed to it and carries it to their other devices; and Lock, under Help in the Prism ID menu, on Ctrl+Alt+L or after five idle minutes, covers Studio until a passkey bound to that id on the device unlocks it, as the kernel decides, and lets the visitor change the theme from the locked screen, kept for them sealed to that id.",
       "ids": [
         "FA-88",
         "FA-91",
         "FA-93",
         "FA-94",
-        "FA-95"
+        "FA-95",
+        "FA-98",
+        "FA-99"
       ],
       "calls": [
         "FoundrySpecification::prismIdBoundary",
-        "Workspace::dispatchWorkspace"
+        "Workspace::dispatchWorkspace",
+        "ScreenLock::dispatchLock"
       ],
       "registry": [],
       "components": [
         "frame",
         "relay",
         "kernel",
-        "store"
+        "store",
+        "studio",
+        "device"
       ],
       "acceptance": [
         "WorkspaceProofs::workspaceWords_ownerOpens",
         "WorkspaceProofs::workspaceWords_anotherIdRefused",
-        "WorkspaceProofs::workspaceWords_tamperedRecordRefused"
+        "WorkspaceProofs::workspaceWords_tamperedRecordRefused",
+        "ScreenLockProofs::unlockOnlyWithPasskeyHolds",
+        "ScreenLockProofs::unlockOnlyWithVerificationHolds",
+        "ScreenLockProofs::idleLocksAtLimitHolds",
+        "ScreenLockProofs::lockWords_unlockVerified"
       ]
     },
     {

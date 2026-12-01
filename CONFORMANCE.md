@@ -474,6 +474,18 @@ model does not sanction.
 | --- | --- | --- |
 | `FA-09` | `build` | Rule status and asynchronous proof or publication completion remain bound to the current rule source |
 
+## screen-lock
+
+| ID | Level | Statement |
+| --- | --- | --- |
+| `FA-98` | `build` | Foundry's Prism kernel decides the screen lock: whoever is at the screen may lock it, five minutes without input locks it and less never does, and it unlocks only for a passkey bound to the visitor's Prism ID on this device whose assertion saw and verified the person, answers this lock's fresh challenge and verifies under the bound key |
+
+## screen-lock-studio
+
+| ID | Level | Statement |
+| --- | --- | --- |
+| `FA-99` | `build` | Studio offers Lock under Help in the Prism ID menu and on Ctrl+Alt+L once the kernel answers lock requests: the first lock binds a platform passkey (Windows Hello, Face ID or a fingerprint) to the visitor's Prism ID and keeps its record sealed to that ID, the locked screen covers every control and survives a reload, five idle minutes lock it as the kernel decides, it unlocks only on the kernel's unlocked for the facts read from a fresh assertion by that passkey, and its theme selector changes Studio's theme without unlocking and keeps the choice for the visitor sealed to their Prism ID |
+
 ## semantic-application-discovery
 
 | ID | Level | Statement |

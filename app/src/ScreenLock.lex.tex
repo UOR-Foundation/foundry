@@ -1,0 +1,65 @@
+\begin{lexlean}{ScreenLock}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\importmodule{WorkProtocol}
+\importmodule{CompositionProtocol}
+\title{Boolean}
+\begin{semanticmodule}
+definition{
+  name: idleLimit,
+  parameters: [],
+  result: Nat,
+  body: 300
+}
+
+definition{
+  name: idleCode,
+  parameters: [idle : Nat],
+  result: Nat,
+  body: (if (idle <? (idleLimit)) then 8 else 7)
+}
+
+definition{
+  name: unlockCode,
+  parameters: [
+    bound : Nat,
+    present : Nat,
+    verified : Nat,
+    challenge : Nat,
+    valid : Nat,
+    fresh : Nat
+  ],
+  result: Nat,
+  body: (if (not (bound =? 1)) then 1 else (if (not (present =? 1)) then 2 else (if (not (verified =? 1)) then 3 else (if (not (challenge =? 1)) then 4 else (if (not (valid =? 1)) then 5 else (if (not (fresh =? 1)) then 6 else 0))))))
+}
+
+definition{
+  name: lockEncode,
+  parameters: [code : Nat],
+  result: Bytes,
+  body: (if (code =? 0) then 0x756e6c6f636b6564 else (if (code =? 1) then 0x756e6c6f636b4e6f506173736b6579 else (if (code =? 2) then 0x756e6c6f636b4e6f7450726573656e74 else (if (code =? 3) then 0x756e6c6f636b4e6f745665726966696564 else (if (code =? 4) then 0x756e6c6f636b57726f6e674368616c6c656e6765 else (if (code =? 5) then 0x756e6c6f636b417373657274696f6e496e76616c6964 else (if (code =? 6) then 0x756e6c6f636b4368616c6c656e67655374616c65 else (if (code =? 7) then 0x6c6f636b6564 else (if (code =? 8) then 0x6177616b65 else 0x6d616c666f726d65644c6f636b52657175657374)))))))))
+}
+
+definition{
+  name: lockAnswer,
+  parameters: [words : (List Nat)],
+  result: Bytes,
+  body: (if ((WorkProtocol::word words 0) =? 1) then (if (((WorkProtocol::word words 1) =? 0) && ((prim length words : Nat) =? 2)) then (lockEncode 7) else (if (((WorkProtocol::word words 1) =? 1) && ((prim length words : Nat) =? 3)) then (lockEncode (idleCode (WorkProtocol::word words 2))) else (if (((WorkProtocol::word words 1) =? 2) && ((prim length words : Nat) =? 8)) then (lockEncode (unlockCode (WorkProtocol::word words 2) (WorkProtocol::word words 3) (WorkProtocol::word words 4) (WorkProtocol::word words 5) (WorkProtocol::word words 6) (WorkProtocol::word words 7))) else 0x6d616c666f726d65644c6f636b52657175657374))) else 0x6d616c666f726d65644c6f636b52657175657374)
+}
+
+definition{
+  name: dispatchLock,
+  parameters: [bytes : Bytes],
+  result: Bytes,
+  body: (if (128 <? (prim length bytes : Nat)) then 0x6c6f636b52657175657374546f6f4c61726765 else (let decoded : CompositionProtocol::DecodedWords := (CompositionProtocol::decodeWords bytes 0 16 (nil Nat)); (if (project decoded valid) then (lockAnswer (project decoded value)) else 0x6d616c666f726d65644c6f636b52657175657374))),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: lockWireBoundary,
+  parameters: [],
+  result: String,
+  body: "Requests use lock-space then lowercase little-endian uint32 hex words: version 1; the kind (0 lock now, 1 the visitor has been idle, 2 unlock); then the facts. Lock now has none: whoever is at the screen may lock it, so it is never refused. Idle carries the seconds since the visitor's last input; 300 or more locks, fewer keeps the screen awake. Unlock carries six facts, 1 for yes and any other value for no: a passkey is bound to this Prism ID on this device, the authenticator saw the person (user present), it verified them by PIN, face or fingerprint (user verified), the assertion answers the challenge this lock minted, its signature verifies under the bound passkey's public key, and the challenge is fresh (minted for this lock, within two minutes, unused). The answer is locked, awake, unlocked, or the first refusal: unlockNoPasskey, unlockNotPresent, unlockNotVerified, unlockWrongChallenge, unlockAssertionInvalid, unlockChallengeStale. Any other shape is malformedLockRequest, and more than 128 bytes is lockRequestTooLarge. The guest does not hold passkeys or check signatures: the shell establishes each fact, and stays locked when the guest gives no answer."
+}
+\end{semanticmodule}
+\end{lexlean}

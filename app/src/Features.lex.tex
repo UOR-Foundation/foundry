@@ -20,6 +20,8 @@
 \importmodule{ProposalAdmission}
 \importmodule{RoutingProtocol}
 \importmodule{RuleJudge}
+\importmodule{ScreenLock}
+\importmodule{ScreenLockProofs}
 \importmodule{SemanticRouter}
 \importmodule{ToolGrant}
 \importmodule{ToolGrantProofs}
@@ -1406,6 +1408,34 @@ definition{
 }
 
 definition{
+  name: acceptScreenLockProofsUnlockOnlyWithPasskeyHolds,
+  parameters: [],
+  result: String,
+  body: "ScreenLockProofs::unlockOnlyWithPasskeyHolds"
+}
+
+definition{
+  name: acceptScreenLockProofsUnlockOnlyWithVerificationHolds,
+  parameters: [],
+  result: String,
+  body: "ScreenLockProofs::unlockOnlyWithVerificationHolds"
+}
+
+definition{
+  name: acceptScreenLockProofsIdleLocksAtLimitHolds,
+  parameters: [],
+  result: String,
+  body: "ScreenLockProofs::idleLocksAtLimitHolds"
+}
+
+definition{
+  name: acceptScreenLockProofsLockWordsUnlockVerified,
+  parameters: [],
+  result: String,
+  body: "ScreenLockProofs::lockWords_unlockVerified"
+}
+
+definition{
   name: testFA88,
   parameters: [],
   result: String,
@@ -1438,6 +1468,20 @@ definition{
   parameters: [],
   result: String,
   body: "crates/conformance/tests/in_tab_kernel_verdict.rs::private_workspace_fa_95"
+}
+
+definition{
+  name: testFA98,
+  parameters: [],
+  result: String,
+  body: "crates/conformance/tests/in_tab_kernel_verdict.rs::screen_lock_fa_98"
+}
+
+definition{
+  name: testFA99,
+  parameters: [],
+  result: String,
+  body: "crates/conformance/tests/in_tab_kernel_verdict.rs::screen_lock_studio_fa_99"
 }
 
 definition{
@@ -1745,7 +1789,7 @@ definition{
   name: featurePrismId,
   parameters: [],
   result: Foundation.Arch::Feature,
-  body: (record Foundation.Arch::Feature {statement := "Prism id (FA-88, FA-91, FA-93, FA-94, FA-95): The frame keeps one Prism id per visitor, stitch's, made on first touch with no sign-in; a session verifies only for its app, an active device and its time, and linking, removal and recovery are quiet panel actions over stitch's relay; the kernel opens a private workspace only for that id, decides which device's copy of each record wins, and names every refusal, and Studio keeps the visitor's work sealed to it and carries it to their other devices.", calls := (cons "FoundrySpecification::prismIdBoundary" (cons "Workspace::dispatchWorkspace" (nil String))), acceptance := (cons "Features::acceptWorkspaceProofsWorkspaceWordsOwnerOpens" (cons "Features::acceptWorkspaceProofsWorkspaceWordsAnotherIdRefused" (cons "Features::acceptWorkspaceProofsWorkspaceWordsTamperedRecordRefused" (cons "Features::testFA88" (cons "Features::testFA91" (cons "Features::testFA93" (cons "Features::testFA94" (cons "Features::testFA95" (nil String)))))))))})
+  body: (record Foundation.Arch::Feature {statement := "Prism id (FA-88, FA-91, FA-93, FA-94, FA-95, FA-98, FA-99): The frame keeps one Prism id per visitor, stitch's, made on first touch with no sign-in; a session verifies only for its app, an active device and its time, and linking, removal and recovery are quiet panel actions over stitch's relay; the kernel opens a private workspace only for that id, decides which device's copy of each record wins, and names every refusal, and Studio keeps the visitor's work sealed to it and carries it to their other devices; and Lock, under Help in the Prism ID menu, on Ctrl+Alt+L or after five idle minutes, covers Studio until a passkey bound to that id on the device unlocks it, as the kernel decides, and lets the visitor change the theme from the locked screen, kept for them sealed to that id.", calls := (cons "FoundrySpecification::prismIdBoundary" (cons "Workspace::dispatchWorkspace" (cons "ScreenLock::dispatchLock" (nil String)))), acceptance := (cons "Features::acceptWorkspaceProofsWorkspaceWordsOwnerOpens" (cons "Features::acceptWorkspaceProofsWorkspaceWordsAnotherIdRefused" (cons "Features::acceptWorkspaceProofsWorkspaceWordsTamperedRecordRefused" (cons "Features::acceptScreenLockProofsUnlockOnlyWithPasskeyHolds" (cons "Features::acceptScreenLockProofsUnlockOnlyWithVerificationHolds" (cons "Features::acceptScreenLockProofsIdleLocksAtLimitHolds" (cons "Features::acceptScreenLockProofsLockWordsUnlockVerified" (cons "Features::testFA88" (cons "Features::testFA91" (cons "Features::testFA93" (cons "Features::testFA94" (cons "Features::testFA95" (cons "Features::testFA98" (cons "Features::testFA99" (nil String)))))))))))))))})
 }
 
 definition{

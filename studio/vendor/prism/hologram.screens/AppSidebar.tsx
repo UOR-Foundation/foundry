@@ -28,6 +28,7 @@ import {
   HeartPulse,
   House,
   KeyRound,
+  LockKeyhole,
   LayoutGrid,
   Menu,
   MessageCircle,
@@ -79,6 +80,7 @@ import {
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
+  DropdownMenuShortcut,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
@@ -126,7 +128,7 @@ function PrismMark({ className }: { className?: string }) {
 
 // Prism ID is the Prism frame's own panel, so Foundry keeps the one ID every Prism app keeps. The shell runs
 // the frame its lock pins (shell/inference.js, prismFrame); its panel is a centred popover in the top layer.
-declare global { interface Window { __prismFrame?: () => Promise<HTMLElement>; __workspaceTold?: string[] } }
+declare global { interface Window { __prismFrame?: () => Promise<HTMLElement>; __workspaceTold?: string[]; __foundryLock?: { ready: Promise<boolean>; lock: () => Promise<boolean> } } }
 function openPrismId() {
   window.__prismFrame?.().then((frame) => frame.shadowRoot?.getElementById("account-panel")?.showPopover(), (error) => console.warn(`Prism ID: ${error}`));
 }
@@ -347,6 +349,13 @@ export function AppSidebar() {
   const tip = (label: string) => (isMobile ? undefined : label);
   const navigate = useNavigate();
   const setHelpDialog = useSetAtom(helpDialogAtom);
+  // Lock is offered once the kernel answers `lock ` (host.js, FA-99): a kernel that cannot decide it could not unlock.
+  const [lockable, setLockable] = useState(false);
+  useEffect(() => {
+    const check = () => void window.__foundryLock?.ready.then(setLockable, () => {});
+    check(); window.addEventListener("foundry:lock", check);
+    return () => window.removeEventListener("foundry:lock", check);
+  }, []);
   const setSelectedAppId = useSetAtom(selectedAppIdAtom);
   const setSelectedChatId = useSetAtom(selectedChatIdAtom);
   const [searching, setSearching] = useState(false);
@@ -603,6 +612,9 @@ export function AppSidebar() {
                 </DropdownMenuItem>
                 <DropdownMenuItem onSelect={() => setHelpDialog({ open: true })}>
                   <HelpCircle />Help
+                </DropdownMenuItem>
+                <DropdownMenuItem disabled={!lockable} onSelect={() => void window.__foundryLock?.lock()}>
+                  <LockKeyhole />Lock<DropdownMenuShortcut>{MOD === "⌘" ? "⌃⌥L" : "Ctrl+Alt+L"}</DropdownMenuShortcut>
                 </DropdownMenuItem>
               </DropdownMenuGroup>
             </DropdownMenuContent>

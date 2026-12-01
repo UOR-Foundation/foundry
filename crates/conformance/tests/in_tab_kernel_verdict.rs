@@ -128,6 +128,19 @@ fn mcp_tool_grant_fa_96() {
     assert!(words >= 23 && p.matches("Holds,").count() == 11);
 }
 
+/// `FA-98`: Foundry's Prism kernel decides the screen lock: whoever is at the screen may lock it, five minutes without input locks it and less never does, and it unlocks only for a passkey bound to the visitor's Prism ID on this device whose assertion saw and verified the person, answers this lock's fresh challenge and verifies under the bound key
+#[test]
+fn screen_lock_fa_98() {
+    // As FA-96: every lockWords answer is a vector the kernel replays, and the six unlock facts and the
+    // idle limit each have their theorem. "lock " is 0x6c6f636b20; the two extra vectors are shapes words cannot reach.
+    let p = include_str!("../../../app/src/ScreenLockProofs.lex.tex");
+    let k = include_str!("../../../app/src/ForgeKernel.lex.tex");
+    let words = p.matches("name: lockWords_").count();
+    assert!(k.contains("dispatchLock (sliceOf value 5") && k.contains("(lockAcceptance))"));
+    assert_eq!(words + 2, k.matches("request := 0x6c6f636b20").count());
+    assert!(words >= 13 && p.matches("Holds,").count() == 8);
+}
+
 /// The named test of `studio/tools/in_tab_kernel_verdict.test.mjs` passed, asked of the guest Studio pins.
 fn pinned_guest_passes(name: &str) {
     node_test_passes("in_tab_kernel_verdict", |l| {
@@ -141,6 +154,13 @@ fn mcp_agent_bridge_fa_97() {
     // The adapter is lifted from host.js as written and driven by a stand-in bridge with real keys. A run that skipped,
     // filtered or lost a test is not the oracle.
     node_test_passes("mcp_agent_bridge", |l| l == "# pass 5");
+}
+
+/// `FA-99`: Studio offers Lock under Help in the Prism ID menu and on Ctrl+Alt+L once the kernel answers lock requests: the first lock binds a platform passkey (Windows Hello, Face ID or a fingerprint) to the visitor's Prism ID and keeps its record sealed to that ID, the locked screen covers every control and survives a reload, five idle minutes lock it as the kernel decides, it unlocks only on the kernel's unlocked for the facts read from a fresh assertion by that passkey, and its theme selector changes Studio's theme without unlocking and keeps the choice for the visitor sealed to their Prism ID
+#[test]
+fn screen_lock_studio_fa_99() {
+    // The lock is lifted from host.js as written and driven by a stand-in authenticator that signs real assertions.
+    node_test_passes("screen_lock", |l| l == "# pass 6");
 }
 
 /// `studio/tools/<file>.test.mjs` passed under Node, and some line of its TAP report meets `wanted`.

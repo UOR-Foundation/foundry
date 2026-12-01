@@ -1,0 +1,323 @@
+\begin{lexlean}{ScreenLockProofs}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\importmodule{ScreenLock}
+\title{Boolean}
+\begin{semanticmodule}
+definition{
+  name: breaksUnlockOnlyWithPasskey,
+  parameters: [
+    bound : Nat,
+    present : Nat,
+    verified : Nat,
+    challenge : Nat,
+    valid : Nat,
+    fresh : Nat
+  ],
+  result: Bool,
+  body: ((not (bound =? 1)) && ((ScreenLock::unlockCode bound present verified challenge valid fresh) =? 0))
+}
+
+theorem{
+  name: unlockOnlyWithPasskeyHolds,
+  parameters: [
+    bound : Nat,
+    present : Nat,
+    verified : Nat,
+    challenge : Nat,
+    valid : Nat,
+    fresh : Nat
+  ],
+  statement: ((breaksUnlockOnlyWithPasskey bound present verified challenge valid fresh) = false),
+  proof: linear_arithmetic{definitions: [ScreenLock::unlockCode, breaksUnlockOnlyWithPasskey]},
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksUnlockOnlyWithPresence,
+  parameters: [
+    bound : Nat,
+    present : Nat,
+    verified : Nat,
+    challenge : Nat,
+    valid : Nat,
+    fresh : Nat
+  ],
+  result: Bool,
+  body: ((not (present =? 1)) && ((ScreenLock::unlockCode bound present verified challenge valid fresh) =? 0))
+}
+
+theorem{
+  name: unlockOnlyWithPresenceHolds,
+  parameters: [
+    bound : Nat,
+    present : Nat,
+    verified : Nat,
+    challenge : Nat,
+    valid : Nat,
+    fresh : Nat
+  ],
+  statement: ((breaksUnlockOnlyWithPresence bound present verified challenge valid fresh) = false),
+  proof: linear_arithmetic{definitions: [ScreenLock::unlockCode, breaksUnlockOnlyWithPresence]},
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksUnlockOnlyWithVerification,
+  parameters: [
+    bound : Nat,
+    present : Nat,
+    verified : Nat,
+    challenge : Nat,
+    valid : Nat,
+    fresh : Nat
+  ],
+  result: Bool,
+  body: ((not (verified =? 1)) && ((ScreenLock::unlockCode bound present verified challenge valid fresh) =? 0))
+}
+
+theorem{
+  name: unlockOnlyWithVerificationHolds,
+  parameters: [
+    bound : Nat,
+    present : Nat,
+    verified : Nat,
+    challenge : Nat,
+    valid : Nat,
+    fresh : Nat
+  ],
+  statement: ((breaksUnlockOnlyWithVerification bound present verified challenge valid fresh) = false),
+  proof: linear_arithmetic{definitions: [ScreenLock::unlockCode, breaksUnlockOnlyWithVerification]},
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksUnlockOnlyWithItsChallenge,
+  parameters: [
+    bound : Nat,
+    present : Nat,
+    verified : Nat,
+    challenge : Nat,
+    valid : Nat,
+    fresh : Nat
+  ],
+  result: Bool,
+  body: ((not (challenge =? 1)) && ((ScreenLock::unlockCode bound present verified challenge valid fresh) =? 0))
+}
+
+theorem{
+  name: unlockOnlyWithItsChallengeHolds,
+  parameters: [
+    bound : Nat,
+    present : Nat,
+    verified : Nat,
+    challenge : Nat,
+    valid : Nat,
+    fresh : Nat
+  ],
+  statement: ((breaksUnlockOnlyWithItsChallenge bound present verified challenge valid fresh) = false),
+  proof: linear_arithmetic{definitions: [ScreenLock::unlockCode, breaksUnlockOnlyWithItsChallenge]},
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksUnlockOnlyWithValidSignature,
+  parameters: [
+    bound : Nat,
+    present : Nat,
+    verified : Nat,
+    challenge : Nat,
+    valid : Nat,
+    fresh : Nat
+  ],
+  result: Bool,
+  body: ((not (valid =? 1)) && ((ScreenLock::unlockCode bound present verified challenge valid fresh) =? 0))
+}
+
+theorem{
+  name: unlockOnlyWithValidSignatureHolds,
+  parameters: [
+    bound : Nat,
+    present : Nat,
+    verified : Nat,
+    challenge : Nat,
+    valid : Nat,
+    fresh : Nat
+  ],
+  statement: ((breaksUnlockOnlyWithValidSignature bound present verified challenge valid fresh) = false),
+  proof: linear_arithmetic{
+    definitions: [ScreenLock::unlockCode, breaksUnlockOnlyWithValidSignature]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksUnlockOnlyWithFreshChallenge,
+  parameters: [
+    bound : Nat,
+    present : Nat,
+    verified : Nat,
+    challenge : Nat,
+    valid : Nat,
+    fresh : Nat
+  ],
+  result: Bool,
+  body: ((not (fresh =? 1)) && ((ScreenLock::unlockCode bound present verified challenge valid fresh) =? 0))
+}
+
+theorem{
+  name: unlockOnlyWithFreshChallengeHolds,
+  parameters: [
+    bound : Nat,
+    present : Nat,
+    verified : Nat,
+    challenge : Nat,
+    valid : Nat,
+    fresh : Nat
+  ],
+  statement: ((breaksUnlockOnlyWithFreshChallenge bound present verified challenge valid fresh) = false),
+  proof: linear_arithmetic{
+    definitions: [ScreenLock::unlockCode, breaksUnlockOnlyWithFreshChallenge]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksIdleLocksAtLimit,
+  parameters: [idle : Nat],
+  result: Bool,
+  body: ((not (idle <? (ScreenLock::idleLimit))) && (not ((ScreenLock::idleCode idle) =? 7)))
+}
+
+theorem{
+  name: idleLocksAtLimitHolds,
+  parameters: [idle : Nat],
+  statement: ((breaksIdleLocksAtLimit idle) = false),
+  proof: linear_arithmetic{
+    definitions: [ScreenLock::idleCode, ScreenLock::idleLimit, breaksIdleLocksAtLimit]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksIdleNeverLocksEarly,
+  parameters: [idle : Nat],
+  result: Bool,
+  body: ((idle <? (ScreenLock::idleLimit)) && ((ScreenLock::idleCode idle) =? 7))
+}
+
+theorem{
+  name: idleNeverLocksEarlyHolds,
+  parameters: [idle : Nat],
+  statement: ((breaksIdleNeverLocksEarly idle) = false),
+  proof: linear_arithmetic{
+    definitions: [ScreenLock::idleCode, ScreenLock::idleLimit, breaksIdleNeverLocksEarly]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: lockWords_lockNow,
+  parameters: [],
+  statement: ((ScreenLock::lockAnswer (cons 1 (cons 0 (nil Nat)))) = 0x6c6f636b6564),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: lockWords_idleShortOfLimit,
+  parameters: [],
+  statement: ((ScreenLock::lockAnswer (cons 1 (cons 1 (cons 299 (nil Nat))))) = 0x6177616b65),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: lockWords_idleAtLimit,
+  parameters: [],
+  statement: ((ScreenLock::lockAnswer (cons 1 (cons 1 (cons 300 (nil Nat))))) = 0x6c6f636b6564),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: lockWords_unlockVerified,
+  parameters: [],
+  statement: ((ScreenLock::lockAnswer (cons 1 (cons 2 (cons 1 (cons 1 (cons 1 (cons 1 (cons 1 (cons 1 (nil Nat)))))))))) = 0x756e6c6f636b6564),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: lockWords_unlockWithoutBoundRefused,
+  parameters: [],
+  statement: ((ScreenLock::lockAnswer (cons 1 (cons 2 (cons 0 (cons 1 (cons 1 (cons 1 (cons 1 (cons 1 (nil Nat)))))))))) = 0x756e6c6f636b4e6f506173736b6579),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: lockWords_unlockWithoutPresentRefused,
+  parameters: [],
+  statement: ((ScreenLock::lockAnswer (cons 1 (cons 2 (cons 1 (cons 0 (cons 1 (cons 1 (cons 1 (cons 1 (nil Nat)))))))))) = 0x756e6c6f636b4e6f7450726573656e74),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: lockWords_unlockWithoutVerifiedRefused,
+  parameters: [],
+  statement: ((ScreenLock::lockAnswer (cons 1 (cons 2 (cons 1 (cons 1 (cons 0 (cons 1 (cons 1 (cons 1 (nil Nat)))))))))) = 0x756e6c6f636b4e6f745665726966696564),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: lockWords_unlockWithoutChallengeRefused,
+  parameters: [],
+  statement: ((ScreenLock::lockAnswer (cons 1 (cons 2 (cons 1 (cons 1 (cons 1 (cons 0 (cons 1 (cons 1 (nil Nat)))))))))) = 0x756e6c6f636b57726f6e674368616c6c656e6765),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: lockWords_unlockWithoutValidRefused,
+  parameters: [],
+  statement: ((ScreenLock::lockAnswer (cons 1 (cons 2 (cons 1 (cons 1 (cons 1 (cons 1 (cons 0 (cons 1 (nil Nat)))))))))) = 0x756e6c6f636b417373657274696f6e496e76616c6964),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: lockWords_unlockWithoutFreshRefused,
+  parameters: [],
+  statement: ((ScreenLock::lockAnswer (cons 1 (cons 2 (cons 1 (cons 1 (cons 1 (cons 1 (cons 1 (cons 0 (nil Nat)))))))))) = 0x756e6c6f636b4368616c6c656e67655374616c65),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: lockWords_unlockFactTwoIsNo,
+  parameters: [],
+  statement: ((ScreenLock::lockAnswer (cons 1 (cons 2 (cons 1 (cons 1 (cons 2 (cons 1 (cons 1 (cons 1 (nil Nat)))))))))) = 0x756e6c6f636b4e6f745665726966696564),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: lockWords_unlockShortMalformed,
+  parameters: [],
+  statement: ((ScreenLock::lockAnswer (cons 1 (cons 2 (cons 1 (cons 1 (cons 1 (nil Nat))))))) = 0x6d616c666f726d65644c6f636b52657175657374),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: lockWords_versionTwoMalformed,
+  parameters: [],
+  statement: ((ScreenLock::lockAnswer (cons 2 (cons 0 (nil Nat)))) = 0x6d616c666f726d65644c6f636b52657175657374),
+  proof: reflexivity{},
+  axioms: []
+}
+\end{semanticmodule}
+\end{lexlean}
