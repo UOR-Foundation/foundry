@@ -30,7 +30,7 @@ theorem{
   ],
   statement: ((breaksUnlockOnlyWithPasskey bound present verified challenge valid fresh) = false),
   proof: linear_arithmetic{definitions: [ScreenLock::unlockCode, breaksUnlockOnlyWithPasskey]},
-  axioms: [Quot.sound, propext]
+  axioms: [Classical.choice, Quot.sound, propext]
 }
 
 definition{
@@ -59,7 +59,7 @@ theorem{
   ],
   statement: ((breaksUnlockOnlyWithPresence bound present verified challenge valid fresh) = false),
   proof: linear_arithmetic{definitions: [ScreenLock::unlockCode, breaksUnlockOnlyWithPresence]},
-  axioms: [Quot.sound, propext]
+  axioms: [Classical.choice, Quot.sound, propext]
 }
 
 definition{
@@ -88,7 +88,7 @@ theorem{
   ],
   statement: ((breaksUnlockOnlyWithVerification bound present verified challenge valid fresh) = false),
   proof: linear_arithmetic{definitions: [ScreenLock::unlockCode, breaksUnlockOnlyWithVerification]},
-  axioms: [Quot.sound, propext]
+  axioms: [Classical.choice, Quot.sound, propext]
 }
 
 definition{
@@ -117,7 +117,7 @@ theorem{
   ],
   statement: ((breaksUnlockOnlyWithItsChallenge bound present verified challenge valid fresh) = false),
   proof: linear_arithmetic{definitions: [ScreenLock::unlockCode, breaksUnlockOnlyWithItsChallenge]},
-  axioms: [Quot.sound, propext]
+  axioms: [Classical.choice, Quot.sound, propext]
 }
 
 definition{
@@ -148,7 +148,7 @@ theorem{
   proof: linear_arithmetic{
     definitions: [ScreenLock::unlockCode, breaksUnlockOnlyWithValidSignature]
   },
-  axioms: [Quot.sound, propext]
+  axioms: [Classical.choice, Quot.sound, propext]
 }
 
 definition{
@@ -179,7 +179,7 @@ theorem{
   proof: linear_arithmetic{
     definitions: [ScreenLock::unlockCode, breaksUnlockOnlyWithFreshChallenge]
   },
-  axioms: [Quot.sound, propext]
+  axioms: [Classical.choice, Quot.sound, propext]
 }
 
 definition{
