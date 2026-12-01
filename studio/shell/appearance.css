@@ -22,13 +22,13 @@
 .popover {
   position: fixed; top: 46px; right: 14px; z-index: 61; width: 320px; padding: 16px; border-radius: calc(var(--radius) + 8px);
   border: 1px solid var(--border); background: var(--popover); color: var(--popover-foreground);
-  font-family: var(--font-sans); font-size: 14px; display: grid; gap: 12px;
+  font-family: var(--font-sans); font-size: 0.875rem; display: grid; gap: 12px;
 }
 .popover[hidden] { display: none; }
 
 /* The Prism frame's theme panel (UOR-Foundation/template frame/panels.css): a title, the three looks as
    one segmented control, the search, nine photos, the credit. */
-.theme-head { font-size: 16px; font-weight: 600; }
+.theme-head { font-size: 1rem; font-weight: 600; }
 .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 3px; border: 1px solid var(--border); border-radius: calc(var(--radius) + 4px); }
 .seg .mode { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 34px; padding: 0 8px; border: 0; border-radius: calc(var(--radius) + 1px); background: transparent; color: var(--muted-foreground); font: inherit; cursor: pointer; transition: background 0.15s, color 0.15s; }
 .seg .mode svg { flex: none; width: 15px; height: 15px; }
@@ -44,8 +44,8 @@
 .photo { aspect-ratio: 1.5; border-radius: calc(var(--radius) - 1px); border: 2px solid transparent; background-size: cover; background-position: center; cursor: pointer; padding: 0; transition: transform 0.15s, border-color 0.15s; }
 .photo:hover { transform: scale(1.03); }
 .photo[aria-pressed="true"] { border-color: color-mix(in srgb, var(--popover-foreground) 70%, transparent); }
-.photos .none { grid-column: 1 / -1; margin: 6px 0; color: var(--muted-foreground); font-size: 13px; }
-.credit { margin: 0; color: var(--muted-foreground); font-size: 13px; }
+.photos .none { grid-column: 1 / -1; margin: 6px 0; color: var(--muted-foreground); font-size: 0.875rem; }
+.credit { margin: 0; color: var(--muted-foreground); font-size: 0.875rem; }
 .credit[hidden] { display: none; }
 .credit a { color: var(--popover-foreground); text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 2px; }
 
@@ -109,8 +109,8 @@
 :is([data-testid="home-chat-input-container"], [data-testid="chat-input-container"]) > div.rounded-2xl > :not(div.flex.items-end, div.justify-between) { grid-column: 1 / -1; }
 /* The words: the full width, the zone's height before they grow. */
 :is([data-testid="home-chat-input-container"], [data-testid="chat-input-container"]) div.relative.flex-1 { grid-column: 1 / -1; grid-row: var(--words); margin: 0 -10px; }
-:is([data-testid="home-chat-input-container"], [data-testid="chat-input-container"]) div.relative.flex-1 > div:first-child { min-height: var(--zone); padding: 18px 20px 6px; font-size: 16px; line-height: 1.5; }
-:is([data-testid="home-chat-input-container"], [data-testid="chat-input-container"]) div.relative.flex-1 div.absolute { top: 18px; left: 20px; font-size: 16px; line-height: 1.5; }
+:is([data-testid="home-chat-input-container"], [data-testid="chat-input-container"]) div.relative.flex-1 > div:first-child { min-height: var(--zone); padding: 18px 20px 6px; font-size: 0.875rem; line-height: 1.5; }
+:is([data-testid="home-chat-input-container"], [data-testid="chat-input-container"]) div.relative.flex-1 div.absolute { top: 18px; left: 20px; font-size: 0.875rem; line-height: 1.5; }
 /* The controls: attach (an outlined circle) first, then the model, then send (a soft square). */
 :is([data-testid="home-chat-input-container"], [data-testid="chat-input-container"]) div.justify-between > button { grid-row: var(--controls); grid-column: 1; width: 34px; height: 34px; margin: 0 !important;
   background: transparent !important; color: var(--foreground); border: 1px solid color-mix(in srgb, var(--foreground) 22%, transparent); }
@@ -200,7 +200,7 @@
   border-radius: calc(var(--radius) - 2px) !important;
   box-shadow: 0 8px 24px -8px color-mix(in srgb, var(--popover) 80%, transparent), inset 0 1px 0 color-mix(in srgb, var(--popover-foreground) 7%, transparent);
   padding: 5px 9px !important;
-  font-size: 12px !important; font-weight: 500; line-height: 16px; letter-spacing: 0.005em;
+  font-size: 0.875rem !important; font-weight: 500; line-height: 1.43; letter-spacing: 0.005em;
   width: max-content; max-width: min(320px, calc(100vw - 32px)); text-wrap: balance;
   animation-duration: 120ms !important;
 }
@@ -295,10 +295,10 @@ dialog:modal { pointer-events: auto; }
   [data-slot="home-stage"] { flex: 1 1 auto; margin: 0 !important; padding: 0 16px !important; justify-content: flex-start !important; }
   [data-slot="home-stage"]::before { content: ""; flex: 1 1 0; }
   [data-slot="home-stage"]::after { content: ""; flex: 1.618 1 0; }
-  [data-slot="home-stage"] h1 { font-size: 26px !important; line-height: 34px !important; letter-spacing: -0.02em; }
-  [data-slot="home-stage"] h1 + p { margin-top: 8px !important; font-size: 16px !important; line-height: 26px !important; }
+  [data-slot="home-stage"] h1 { font-size: 1.625rem !important; line-height: 1.3 !important; letter-spacing: -0.02em; }
+  [data-slot="home-stage"] h1 + p { margin-top: 8px !important; font-size: 0.875rem !important; line-height: 1.625 !important; }
   [data-slot="home-stage"] > div > div:first-child { margin-bottom: 21px !important; }
-  [data-slot="home-surprise"] { height: 34px; padding: 0 13px 0 11px !important; gap: 8px; font-size: 14px !important; }
+  [data-slot="home-surprise"] { height: 34px; padding: 0 13px 0 11px !important; gap: 8px; font-size: 0.875rem !important; }
   [data-slot="home-surprise"] > svg { width: 16px; height: 16px; }
   /* Room for the tab bar under every page but the build screen's. */
   :root:not([data-holo-pane]) #layout-main-content-container { padding-bottom: calc(55px + 21px + env(safe-area-inset-bottom)); }
@@ -344,7 +344,7 @@ dialog:not([data-slot]) {
   -webkit-backdrop-filter: blur(28px) saturate(1.6); backdrop-filter: blur(28px) saturate(1.6);
   border: 1px solid color-mix(in srgb, var(--popover-foreground) 12%, transparent) !important;
   box-shadow: 0 24px 64px -16px color-mix(in srgb, var(--popover) 85%, transparent), inset 0 1px 0 color-mix(in srgb, var(--popover-foreground) 7%, transparent) !important;
-  font: 400 13px/1.618 var(--font-sans) !important; letter-spacing: 0 !important; color-scheme: inherit !important;
+  font: 400 0.875rem/1.618 var(--font-sans) !important; letter-spacing: 0 !important; color-scheme: inherit !important;
 }
 dialog:not([data-slot])[open] { display: flex !important; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 13px 8px; animation: foundry-rise 160ms ease-out; }
 dialog:not([data-slot])[open] > :not(button) { flex: 0 0 100%; min-width: 0; }
@@ -352,7 +352,7 @@ dialog:not([data-slot])::backdrop { background: color-mix(in srgb, var(--popover
 @keyframes foundry-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 dialog:not([data-slot]) :is(h1, h2, h3) {
   display: flex; align-items: center; gap: 13px; margin: 0 !important;
-  font: 600 16px/1.3 var(--font-sans) !important; letter-spacing: -0.005em; color: var(--popover-foreground) !important;
+  font: 600 1rem/1.3 var(--font-sans) !important; letter-spacing: -0.005em; color: var(--popover-foreground) !important;
 }
 /* The title's mark: a shield in a soft tile, as the app's own notification carries its bell. */
 dialog:not([data-slot]) h2::before {
@@ -363,10 +363,10 @@ dialog:not([data-slot]) h2::before {
 dialog:not([data-slot]) :is(p, li, label, summary, section) { margin: 0 !important; color: var(--muted-foreground) !important; overflow-wrap: anywhere; white-space: pre-line; }
 dialog:not([data-slot]) h2 + p { color: var(--popover-foreground) !important; font-weight: 500; }
 dialog:not([data-slot]) ul { margin: 0 !important; padding: 0 !important; list-style: none; display: flex; flex-wrap: wrap; gap: 5px 8px; }
-dialog:not([data-slot]) li { padding: 3px 8px; border-radius: 999px; font: 500 12px/1.5 var(--font-mono); background: color-mix(in srgb, var(--popover-foreground) 7%, transparent); color: var(--popover-foreground) !important; }
+dialog:not([data-slot]) li { padding: 3px 8px; border-radius: 999px; font: 500 0.75rem/1.5 var(--font-mono); background: color-mix(in srgb, var(--popover-foreground) 7%, transparent); color: var(--popover-foreground) !important; }
 dialog:not([data-slot]) details { border: 1px solid color-mix(in srgb, var(--popover-foreground) 10%, transparent); border-radius: 8px; padding: 8px 13px; }
 dialog:not([data-slot]) summary { cursor: pointer; font-weight: 500; }
-dialog:not([data-slot]) pre { margin: 8px 0 0 !important; max-height: 220px !important; overflow: auto !important; font: 12px/1.5 var(--font-mono) !important; color: var(--muted-foreground); }
+dialog:not([data-slot]) pre { margin: 8px 0 0 !important; max-height: 220px !important; overflow: auto !important; font: 0.75rem/1.5 var(--font-mono) !important; color: var(--muted-foreground); }
 dialog:not([data-slot]) section { display: flex; align-items: center; justify-content: space-between; gap: 13px; padding: 8px 0; border-top: 1px solid color-mix(in srgb, var(--popover-foreground) 8%, transparent); }
 dialog:not([data-slot]) :is(input, select, textarea) {
   margin: 5px 0 0 !important; width: 100%; box-sizing: border-box; height: 34px; padding: 0 13px; border-radius: 8px;
@@ -378,7 +378,7 @@ dialog:not([data-slot]) :is(input, select, textarea):focus-visible { outline: 2p
 dialog:not([data-slot]) button {
   appearance: none; display: inline-flex; align-items: center; justify-content: center; margin: 0 !important; min-height: 34px; padding: 0 13px !important;
   border-radius: 8px !important; border: 1px solid color-mix(in srgb, var(--popover-foreground) 14%, transparent) !important;
-  background: transparent !important; color: var(--popover-foreground) !important; font: 500 13px/1 var(--font-sans) !important; cursor: pointer;
+  background: transparent !important; color: var(--popover-foreground) !important; font: 500 0.875rem/1 var(--font-sans) !important; cursor: pointer;
   transition: background-color 140ms, border-color 140ms, opacity 140ms;
 }
 dialog:not([data-slot]) button:hover { background: color-mix(in srgb, var(--popover-foreground) 8%, transparent) !important; }
@@ -398,11 +398,11 @@ dialog:not([data-slot]) div:has(> button) { display: flex !important; justify-co
   display: flex !important; flex-direction: row !important; flex-wrap: wrap; align-items: center; gap: 8px !important; padding: 21px !important;
   border-radius: 13px; border: 1px solid var(--border); background: var(--card); color: var(--card-foreground);
 }
-#foundry-shell-actions::before { content: "Tools"; flex: 0 0 100%; margin-bottom: 5px; font: 600 16px/1.3 var(--font-sans); }
+#foundry-shell-actions::before { content: "Tools"; flex: 0 0 100%; margin-bottom: 5px; font: 600 1rem/1.3 var(--font-sans); }
 #foundry-shell-actions > button {
   appearance: none; display: inline-flex !important; align-items: center; gap: 8px; width: auto !important; min-height: 34px; padding: 0 13px !important; margin: 0 !important;
   border: 1px solid color-mix(in srgb, var(--card-foreground) 14%, transparent) !important; border-radius: 8px !important; background: transparent !important;
-  color: var(--card-foreground) !important; font: 500 13px/1 var(--font-sans) !important; cursor: pointer; transition: background-color 140ms;
+  color: var(--card-foreground) !important; font: 500 0.875rem/1 var(--font-sans) !important; cursor: pointer; transition: background-color 140ms;
 }
 #foundry-shell-actions > button:hover { background: color-mix(in srgb, var(--card-foreground) 8%, transparent) !important; }
 #foundry-shell-actions > button:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
@@ -449,7 +449,7 @@ p:has(> [data-slot="home-wide"]) { display: none !important; }
   margin-block: 0 !important; padding: 34px 16px !important;
 }
 [data-slot="home-stage"] h1 {
-  font-size: clamp(34px, 4.2vw, 55px) !important; line-height: 1.06 !important; letter-spacing: -0.03em;
+  font-size: clamp(2.125rem, 4.2vw, 3.4375rem) !important; line-height: 1.06 !important; letter-spacing: -0.03em;
 }
 /* The product's name is said in a serif italic, so the line reads as a sentence and the name as a signature.
    No serif is shipped with the page and nothing is fetched for one, so this is the reader's own serif. */
@@ -479,10 +479,10 @@ p:has(> [data-slot="home-wide"]) { display: none !important; }
 }
 [data-slot="home-featured"] > section > div:first-child { margin-bottom: 13px !important; align-items: baseline; }
 [data-slot="home-featured"] h2 {
-  font: 500 15px/1.3 var(--font-sans) !important; letter-spacing: -0.01em; color: var(--foreground) !important;
+  font: 500 1rem/1.3 var(--font-sans) !important; letter-spacing: -0.01em; color: var(--foreground) !important;
 }
 [data-slot="home-featured"] h2 + button {
-  font: 500 13px/1 var(--font-sans) !important; color: color-mix(in srgb, var(--foreground) 62%, transparent) !important;
+  font: 500 0.875rem/1 var(--font-sans) !important; color: color-mix(in srgb, var(--foreground) 62%, transparent) !important;
   text-decoration: none !important;
 }
 [data-slot="home-featured"] h2 + button:hover { color: var(--foreground) !important; }
@@ -541,7 +541,7 @@ p:has(> [data-slot="home-wide"]) { display: none !important; }
 [data-slot="home-featured-views"] > button {
   display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 13px; border: 0;
   border-radius: 999px; background: transparent; cursor: pointer;
-  font: 500 13px/1 var(--font-sans); color: var(--muted-foreground);
+  font: 500 0.875rem/1 var(--font-sans); color: var(--muted-foreground);
   transition: color 160ms ease, background-color 160ms ease;
 }
 [data-slot="home-featured-views"] > button:hover { color: var(--foreground); }
@@ -552,7 +552,7 @@ p:has(> [data-slot="home-wide"]) { display: none !important; }
 [data-slot="home-featured-query"] {
   width: 144px; height: 28px; margin-right: 5px; padding: 0 11px; border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--foreground) 13%, transparent);
-  background: var(--background); color: var(--foreground); font: 400 13px/1 var(--font-sans);
+  background: var(--background); color: var(--foreground); font: 400 0.875rem/1 var(--font-sans);
 }
 [data-slot="home-featured-query"]::placeholder { color: var(--muted-foreground); }
 [data-slot="home-featured-query"]:focus-visible { outline: 2px solid var(--ring); outline-offset: 1px; }
@@ -569,7 +569,7 @@ p:has(> [data-slot="home-wide"]) { display: none !important; }
   [data-slot="home-featured-views"] > button, [data-slot="home-featured-keep"] { transition: none; }
 }
 @media (max-width: 767px) {
-  [data-slot="home-featured-views"] > button { height: 26px; padding: 0 10px; font-size: 12px; }
+  [data-slot="home-featured-views"] > button { height: 26px; padding: 0 10px; font-size: 0.875rem; }
   [data-slot="home-featured-query"] { width: 89px; }
 }
 

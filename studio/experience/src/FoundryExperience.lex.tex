@@ -21,7 +21,7 @@ definition{
   name: goldenRatio,
   parameters: [],
   result: String,
-  body: "Every measure of these surfaces is from the golden ratio, 1.618: spaces from the series 5, 8, 13, 21, 34 and 55 pixels; a popup 550 pixels wide, which is 340 times the ratio, and at most 61.8 percent of the screen tall; 13 pixel text under a 16 pixel title; controls 34 pixels tall, and at least 44 under a finger."
+  body: "Every measure of these surfaces is from the golden ratio, 1.618: spaces from the series 5, 8, 13, 21, 34 and 55 pixels; a popup 550 pixels wide, which is 340 times the ratio, and at most 61.8 percent of the screen tall; 13 pixel text under a 16 pixel title; controls 34 pixels tall, and at least 44 under a finger. Text is one size everywhere but titles: the sidebar's, 14 pixels at the default text size, under a 16 pixel title, and every type size is set in rem, so the visitor's text size scales them all."
 }
 
 definition{
@@ -176,6 +176,13 @@ definition{
   parameters: [],
   result: String,
   body: "The foot of the sidebar is one row under a hairline, as a desktop app keeps it: the visitor's Prism ID at the left, a round mark with the name and a small chevron right beside it, then open space, and a gear at the right that opens Settings. Collapsed, the mark sits over the gear and no word is shown."
+}
+
+definition{
+  name: textSize,
+  parameters: [],
+  result: String,
+  body: "Just above the account bar's hairline the sidebar offers Text size: the words at the left, and at the right one quiet pill of three letters A, small, regular and large, each showing the size it chooses, the chosen one raised. A choice changes every screen of Foundry at once, because every type size is in rem and the choice sets the root's: 14, 16 or 18 pixels. The browser keeps it and the page paints it before its first frame, so nothing jumps. Collapsed, the row is not shown."
 }
 
 definition{

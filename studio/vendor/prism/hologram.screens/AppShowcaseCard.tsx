@@ -84,7 +84,7 @@ export function AppShowcaseCard({
         )}
       </div>
       <div className="flex min-w-0 flex-col gap-2 px-0.5">
-        <p className="truncate text-[15px] font-medium leading-snug text-foreground">{app.name}</p>
+        <p className="truncate text-[0.9375rem] font-medium leading-snug text-foreground">{app.name}</p>
         {card.tag && (
           <div className="flex flex-wrap gap-1.5">
             <Badge variant="secondary" className="rounded-md font-normal">

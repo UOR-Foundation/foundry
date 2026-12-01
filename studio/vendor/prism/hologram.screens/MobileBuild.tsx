@@ -65,7 +65,7 @@ export function MobileBuild({ chat, preview }: { chat: ReactNode; preview: React
         <Tabs value={pane} onValueChange={choose} className="mx-auto w-full max-w-xs">
           <TabsList className="grid h-11 w-full grid-cols-3 rounded-full p-1">
             {PANES.map((p) => (
-              <TabsTrigger key={p.value} value={p.value} className="rounded-full text-[15px]">
+              <TabsTrigger key={p.value} value={p.value} className="rounded-full text-[0.9375rem]">
                 {p.label}
               </TabsTrigger>
             ))}

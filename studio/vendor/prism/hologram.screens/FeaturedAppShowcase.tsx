@@ -134,15 +134,15 @@ function Card({
         <div className="relative aspect-[2/1] w-full overflow-hidden rounded-xl border border-border bg-muted transition-colors duration-200 group-hover:border-foreground/20">
           {cover}
           {badge && (
-            <span className="absolute bottom-2.5 left-2.5 rounded-md bg-background/90 px-2 py-0.5 text-[11px] font-medium leading-5 text-foreground">
+            <span className="absolute bottom-2.5 left-2.5 rounded-md bg-background/90 px-2 py-0.5 text-[0.6875rem] font-medium leading-5 text-foreground">
               {badge}
             </span>
           )}
           {keep}
         </div>
         <div className="flex min-w-0 flex-col px-0.5">
-          <span className="truncate text-[15px] font-medium leading-snug text-foreground">{title}</span>
-          <span className="truncate text-[13px] leading-5 text-muted-foreground">{under}</span>
+          <span className="truncate text-[0.9375rem] font-medium leading-snug text-foreground">{title}</span>
+          <span className="truncate text-sm leading-5 text-muted-foreground">{under}</span>
         </div>
       </div>
     </div>
@@ -410,13 +410,13 @@ export function TheaterPage() {
                 <div className="absolute inset-0 flex flex-col items-center justify-center gap-[13px] bg-background/40 text-center backdrop-blur-[2px]">
                   {unpublished ? (
                     <>
-                      <p className="text-[13px] text-foreground/80">Not published yet</p>
+                      <p className="text-sm text-foreground/80">Not published yet</p>
                       <Button onClick={build} className="h-[34px] rounded-full px-[21px]">
                         <Play className="h-3.5 w-3.5" fill="currentColor" aria-hidden="true" /> Build it now
                       </Button>
                     </>
                   ) : (
-                    <p className="text-[13px] text-foreground/80">Starting</p>
+                    <p className="text-sm text-foreground/80">Starting</p>
                   )}
                 </div>
               </>
@@ -424,7 +424,7 @@ export function TheaterPage() {
           </div>
           <div className={cn("mx-auto mt-[13px] max-w-[calc(61.8vh*16/9)] rounded-[21px] p-[21px] pt-[13px]", GLASS)}>
             <div className="flex h-[34px] items-center justify-between">
-              <span className="flex items-center gap-[8px] text-[13px] text-muted-foreground">
+              <span className="flex items-center gap-[8px] text-sm text-muted-foreground">
                 <span className={cn("h-[8px] w-[8px] rounded-full", live ? "bg-primary" : "bg-muted-foreground/40")} />
                 {live ? "Live" : unpublished ? "Not published yet" : "Starting"}
               </span>
@@ -434,11 +434,11 @@ export function TheaterPage() {
                 <StageButton label="Full screen (f)" onClick={full}><Maximize className="h-4 w-4" /></StageButton>
               </span>
             </div>
-            <h1 className="mt-[13px] text-[21px] font-semibold leading-tight tracking-tight text-foreground">{current.name}</h1>
+            <h1 className="mt-[13px] text-[1.3125rem] font-semibold leading-tight tracking-tight text-foreground">{current.name}</h1>
             <div className="mt-[13px] flex flex-wrap items-center justify-between gap-[13px]">
               <span className="flex items-center gap-[8px]">
-                <span className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-muted text-[13px] font-semibold text-foreground">{current.by.charAt(0)}</span>
-                <span className="text-[13px] font-medium text-foreground">{current.by}</span>
+                <span className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-muted text-sm font-semibold text-foreground">{current.by.charAt(0)}</span>
+                <span className="text-sm font-medium text-foreground">{current.by}</span>
               </span>
               <div data-slot="home-featured-views" className="flex shrink-0 items-center whitespace-nowrap">
                 <button type="button" aria-pressed={saved} data-chosen={saved ? "" : undefined} onClick={() => toggle(current.key)}>
@@ -448,7 +448,7 @@ export function TheaterPage() {
                 <button type="button" onClick={builder}><SquarePen className="h-3.5 w-3.5" aria-hidden="true" /> Open<span className="max-sm:hidden"> in builder</span></button>
               </div>
             </div>
-            <div className="mt-[13px] rounded-[13px] bg-foreground/5 p-[13px] text-[13px] leading-5">
+            <div className="mt-[13px] rounded-[13px] bg-foreground/5 p-[13px] text-sm leading-5">
               <span className="font-medium text-foreground">{tag}</span>
               <p className="mt-[5px] text-foreground">{sentence}</p>
               {current.idea && (more ? (
@@ -480,20 +480,20 @@ export function TheaterPage() {
                       <span className="relative h-[89px] w-[144px] shrink-0 overflow-hidden rounded-[8px] border border-border">
                         <Art item={item} />
                         {playing && (
-                          <span className="absolute bottom-[5px] left-[5px] inline-flex items-center gap-[5px] rounded-md bg-background/90 px-[5px] text-[11px] font-medium leading-5 text-foreground">
+                          <span className="absolute bottom-[5px] left-[5px] inline-flex items-center gap-[5px] rounded-md bg-background/90 px-[5px] text-[0.6875rem] font-medium leading-5 text-foreground">
                             <Play className="h-3 w-3" fill="currentColor" aria-hidden="true" /> Playing
                           </span>
                         )}
                       </span>
                       <span className="flex min-w-0 flex-col gap-[5px] py-[2px]">
-                        <span className="line-clamp-2 text-[13px] font-medium leading-5 text-foreground">{item.name}</span>
-                        <span className="truncate text-[12px] text-muted-foreground">{item.by} · {item.tag}</span>
+                        <span className="line-clamp-2 text-sm font-medium leading-5 text-foreground">{item.name}</span>
+                        <span className="truncate text-[0.75rem] text-muted-foreground">{item.by} · {item.tag}</span>
                       </span>
                     </button>
                   </li>
                 );
               })}
-              {shown.length === 0 && <li className="py-[13px] text-[13px] text-muted-foreground">Nothing here yet.</li>}
+              {shown.length === 0 && <li className="py-[13px] text-sm text-muted-foreground">Nothing here yet.</li>}
             </ol>
           </aside>
         )}

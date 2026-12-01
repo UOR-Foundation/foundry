@@ -37,14 +37,14 @@ const MEANS: Record<string, string> = { featherless: "Free, through this site", 
 const Tag = ({ provider }: { provider: string }) => {
   const Mark = provider === "local" ? LaptopIcon : CloudIcon;
   return (
-    <span className="inline-flex w-[66px] shrink-0 items-center justify-center gap-1 rounded-full border border-border/60 py-0.5 text-[11px] font-normal leading-4 text-muted-foreground">
+    <span className="inline-flex w-[66px] shrink-0 items-center justify-center gap-1 rounded-full border border-border/60 py-0.5 text-[0.6875rem] font-normal leading-4 text-muted-foreground">
       <Mark className="size-3 shrink-0" aria-hidden="true" />
       {WHERE[provider]}
     </span>
   );
 };
 const Pill = ({ where }: { where: string }) => (
-  <span className="shrink-0 rounded-full border border-border/50 px-1.5 py-px text-[10px] font-normal leading-4 text-muted-foreground/70">
+  <span className="shrink-0 rounded-full border border-border/50 px-1.5 py-px text-[0.625rem] font-normal leading-4 text-muted-foreground/70">
     {where}
   </span>
 );
@@ -149,10 +149,10 @@ export function ModelPicker() {
             className={cn("cursor-pointer gap-3 rounded-lg px-2.5 py-2", isSelected(provider, model) && "bg-accent")}
           >
             <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-              <span className={cn("truncate text-[13px] leading-5", isSelected(provider, model) ? "font-medium" : "font-normal")}>
+              <span className={cn("truncate text-sm leading-5", isSelected(provider, model) ? "font-medium" : "font-normal")}>
                 {model.displayName}
               </span>
-              <span className="truncate text-[11px] leading-4 text-muted-foreground">{MEANS[provider]}</span>
+              <span className="truncate text-[0.6875rem] leading-4 text-muted-foreground">{MEANS[provider]}</span>
             </span>
             <Tag provider={provider} />
           </DropdownMenuItem>

@@ -38,6 +38,8 @@
   root.style.setProperty("color-scheme", palette);
   if (s.wallpaper) root.style.setProperty("--holo-wallpaper", "url(" + JSON.stringify(s.wallpaper) + ")");
   root.classList.remove("light", "dark"); root.classList.add(palette);
+  // The text size the visitor chose (the sidebar's Text size): every size is in rem, so the root carries it.
+  try { var t = Number(localStorage.getItem("foundry.text.v1")); if (t >= 14 && t <= 18) root.style.fontSize = t + "px"; } catch (e) {}
   try { localStorage.setItem("theme", palette); } catch (e) {}
 })();
 </script>

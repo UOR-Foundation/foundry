@@ -569,6 +569,7 @@ export function AppSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
         <RecentApps />
+        <TextSize />
       </SidebarContent>
       {/* One row under a hairline: who you are at the left, the gear at the right. Collapsed, the two marks
           stack and no word is shown. */}
@@ -783,6 +784,15 @@ function SettingsOverlay({ open, onOpenChange }: { open: boolean; onOpenChange: 
 }
 
 // The user's apps, starred first, then the most recently changed; the open app shows its recent chats.
+// Text size: one choice for every screen of Foundry. Every size is in rem, so the root's size scales it all; the
+// browser keeps it and index.html paints it before the first frame. The three letters show the sizes they choose.
+const TEXT_SIZES = [[14, "Small", 11], [16, "Default", 13], [18, "Large", 16]] as const;
+function TextSize() {
+  const [px, setPx] = useState(() => { try { return Number(localStorage.getItem("foundry.text.v1")) || 16; } catch { return 16; } });
+  const choose = (n: number) => { setPx(n); document.documentElement.style.fontSize = `${n}px`; try { localStorage.setItem("foundry.text.v1", String(n)); } catch {} };
+  return <div data-slot="text-size" className="mt-auto flex items-center justify-between gap-2 px-[13px] pt-[8px] pb-[13px] group-data-[collapsible=icon]:hidden"><span className="text-sm text-sidebar-foreground/70">Text size</span><div role="radiogroup" aria-label="Text size" className="flex h-[30px] items-center gap-[2px] rounded-full bg-sidebar-accent/70 p-[3px]">{TEXT_SIZES.map(([n, name, glyph]) => <button key={n} type="button" role="radio" aria-checked={px === n} aria-label={name} title={name} onClick={() => choose(n)} style={{ fontSize: glyph }} className="flex h-[24px] w-[30px] items-center justify-center rounded-full font-semibold leading-none text-sidebar-foreground/55 outline-hidden transition-[color,background-color,box-shadow] duration-200 hover:text-sidebar-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring aria-checked:bg-sidebar aria-checked:text-sidebar-foreground aria-checked:shadow-[0_1px_3px_rgb(0_0_0/0.25)]">A</button>)}</div></div>;
+}
+
 function RecentApps() {
   const { apps } = useLoadApps();
   const openApp = useOpenApp();

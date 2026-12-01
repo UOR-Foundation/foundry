@@ -125,10 +125,10 @@ export function ChatModeSelector() {
               className={cn("cursor-pointer gap-3 rounded-lg px-2.5 py-2", selectedMode === choice.id && "bg-accent")}
             >
               <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <span className={cn("truncate text-[13px] leading-5", selectedMode === choice.id ? "font-medium" : "font-normal")}>
+                <span className={cn("truncate text-sm leading-5", selectedMode === choice.id ? "font-medium" : "font-normal")}>
                   {choice.label}
                 </span>
-                <span className="truncate text-[11px] leading-4 text-muted-foreground">{MEANS[choice.id] ?? ""}</span>
+                <span className="truncate text-[0.6875rem] leading-4 text-muted-foreground">{MEANS[choice.id] ?? ""}</span>
               </span>
             </DropdownMenuItem>
           ))}

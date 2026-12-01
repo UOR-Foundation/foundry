@@ -124,4 +124,4 @@ One run failed with a cause not captured. Three runs right after it failed with 
 
 ## Files
 
-`check.mjs`, `studio.html`, `library.json` (from `make-library.mjs`), `corpus/` (from `make-corpus.mjs`), `corpus.mjs`, `image.mjs` → `image-results.json`, `agree.mjs` → `agreement.json`, `test.mjs`, `UPSTREAM.md`. `hosted-check.orig.mjs` is the unchanged copy of `v2/loop/hosted-check.mjs`, kept to show the bug.
+`check.mjs`, `studio.html`, `library.json` (from `make-library.mjs`), `corpus/` (from `make-corpus.mjs`), `corpus.mjs`, `image.mjs` → `image-results.json`, `agree.mjs` → `agreement.json`, `test.mjs`, `UPSTREAM.md`. `hosted-check.orig.mjs`, the unchanged copy of `v2/loop/hosted-check.mjs` kept to show the bug, was retired to pay for the text size control; it remains at `b2fa9507`.
