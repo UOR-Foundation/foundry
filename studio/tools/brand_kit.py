@@ -34,6 +34,8 @@ WHITE = tokens["core"]["white"]["$value"]
 RADIUS = tokens["global"]["radius"]
 FONT = {k: v["$value"] for k, v in tokens["global"]["font"]["family"].items()}
 SIZE = {k: v["$value"] for k, v in tokens["global"]["font"]["size"].items()}
+# Type is set in rem so the visitor's text size (the sidebar's Text size) scales it: the token's px over 16.
+rem = lambda px: f"{float(px.removesuffix('px')) / 16:g}rem"
 TRACKING = {k: v["$value"] for k, v in tokens["global"]["font"]["tracking"].items()}
 for colour in list(LIGHT.values()) + list(DARK.values()) + [WHITE]:
     assert re.fullmatch(r"#[0-9a-f]{6}([0-9a-f]{2})?", colour), colour
@@ -94,7 +96,7 @@ def theme_block():
         rows.append(f"  --color-red-{shade}: {value};")
     rows += ["  --color-brand: var(--brand);", "  --color-brand-foreground: var(--brand-foreground);",
              "  --font-sans: var(--font-sans);", "  --font-display: var(--font-display);", "  --font-mono: var(--font-mono);",
-             f"  --text-xs: {SIZE['sm']};", "  --text-xs--line-height: 1.35;"]
+             f"  --text-xs: {rem(SIZE['sm'])};", "  --text-xs--line-height: 1.35;"]
     return "@theme {\n" + "\n".join(rows) + "\n}\n"
 
 
@@ -129,7 +131,7 @@ def brand_css():
     out += "\n/* Type: the display face for titles, the interface face for everything else, the mono face for addresses; nothing under 14px. */\n"
     out += "body { font-family: var(--font-sans); }\n"
     out += ".font-display, h1.font-display, main > h1 { font-family: var(--font-display); letter-spacing: var(--tracking-display); font-weight: 600; }\n"
-    out += ".mono, code, kbd, samp { font-family: var(--font-mono); font-size: " + SIZE["sm"] + "; }\n"
+    out += ".mono, code, kbd, samp { font-family: var(--font-mono); font-size: " + rem(SIZE["sm"]) + "; }\n"
     out += spectrum_block()
     return out
 
