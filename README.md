@@ -1,10 +1,11 @@
 <a id="top"></a>
 
 <p align="center">
-  <img src="assets/readme-banner-PLACEHOLDER.png" alt="Shared UOR Foundation illustrative placeholder banner; not approved Prism Foundry artwork" width="100%">
+  <picture>
+    <source srcset="assets/readme-banner.webp" type="image/webp">
+    <img src="assets/readme-banner.png" alt="Prism Foundry, UOR Foundation" width="100%">
+  </picture>
 </p>
-
-<p align="center"><em>Shared UOR Foundation placeholder artwork. Project branding remains provisional.</em></p>
 
 # Prism Foundry
 
@@ -20,17 +21,15 @@
   <a href="LICENSE-MIT"><img src="https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-3FB950?style=for-the-badge" alt="License"></a>
 </p>
 
-> **Turn your ideas into apps you can prove.**
+> **Build applications with explicit, checkable guarantees.**
 >
-> Describe what you want to build. Prism Foundry builds it, proves it, and publishes it to a live URL.
+> Prism Foundry is a browser-based application studio and a modeled verification kernel. It connects intent, preview, formal rules and content-addressed publication.
 
-AI can take you from prompt to production in minutes. What it can't tell you is whether the app does what you asked. A preview shows that it worked once. Tests show that it worked for the cases someone thought of.
+A preview shows an observed example. A formal proof establishes the stated property within its modeled domain and assumptions. Neither alone establishes that a user's intent was captured or that every deployed integration behaves correctly.
 
-Prism Foundry adds the step that settles it: **formal verification**. Every rule your app promises is proved mathematically, for every possible input, before it can go live. Not tested. Proved.
+The studio supports browser-local inference and configured cloud providers; cloud inference requires the visitor's own credential and per-request approval. The publication path constructs a content-addressed holo when its required closure and evidence are accepted. Browser-local obligation checks cover a declared rule fragment; kernel checks, hosted verification and deployment acceptance have distinct evidence boundaries. See the [studio implementation](studio/README.md), [kernel specification](openspec/specs/forge-kernel/spec.md) and [product specification](app/src/FoundrySpecification.lex.tex).
 
-Building and previewing run in your browser, with no install and no sign-in. Publishing happens on your device too: the app becomes a holo, named by its contents, that you share as a file or a link. Proving does too: Lean's kernel, compiled to WebAssembly, proves an app's rules in your tab, and no server takes part. An app that keeps state between requests is still proved on a hosted verifier.
-
-**Scope of the claim:** The proof checker evaluates the explicitly modeled rules and their assumptions. That does not, on its own, prove that a prompt was interpreted correctly, every host integration is secure, or a deployment works for every user. Review [conformance](CONFORMANCE.md) and the [verification evidence](VERIFICATION.md) before relying on a specific guarantee.
+**Scope of the claim:** The formal rules, executable projection, runtime behavior, external effects and live release are separately qualified. A model proof does not establish all of them. Review [conformance](CONFORMANCE.md) and [verification evidence](VERIFICATION.md) at the relevant revision. The following walkthroughs describe source-defined behavior, not a new observed live acceptance run.
 
 <p align="right">(<a href="#top">back to top</a>)</p>
 
@@ -41,9 +40,9 @@ The same flow you already know, with one more step.
 | Step | You | Prism Foundry |
 |---|---|---|
 | **1. Describe** | Say what you want, in plain words | Writes the app and the rules it must follow |
-| **2. Iterate** | Chat, tweak, preview | Checks the rules are complete and consistent |
-| **3. Prove** | Approve the rules | Proves every rule in Lean, for every input |
-| **4. Publish** | Share one link | Ships the app with its proof inside, as one file named by its contents |
+| **2. Iterate** | Chat, tweak, preview | Checks declared rules and identifies unresolved obligations |
+| **3. Prove** | Approve the rules | Checks the modeled properties within their declared domain |
+| **4. Publish** | Share a file or link | Composes a content-addressed holo when the required evidence is accepted |
 
 Edit anything after it is proved and Prism Foundry returns to step 2. The proof badge always describes the app you have, never an older version.
 
@@ -54,11 +53,11 @@ Edit anything after it is proved and Prism Foundry returns to step 2. The proof 
 | | Typical AI app builder | Prism Foundry |
 |---|---|---|
 | You describe | An app | An app |
-| You get | Code that seems to work | Rules proved for every input |
-| "Done" means | The preview looked right | The proof passed |
-| After an edit | Hope nothing broke | Re-proved before it can ship |
-| Network access | Whatever the code does | Off until you grant it |
-| Why you trust it | It ran once | Anyone can verify it |
+| You get | Code and runtime feedback | Explicit rules with checkable proof obligations |
+| Evidence | Preview and tests | Model proof plus separate runtime and release evidence |
+| After an edit | Re-run applicable checks | Prior proof identity invalidated when its inputs change |
+| Network access | Depends on the host | Explicit modeled grants; runtime enforcement requires separate checks |
+| Verification | Depends on available tests and evidence | Inspectable rules, identities and verification artifacts |
 
 <p align="right">(<a href="#top">back to top</a>)</p>
 
@@ -68,7 +67,7 @@ Edit anything after it is proved and Prism Foundry returns to step 2. The proof 
 Open https://uor-foundation.github.io/foundry/ in any modern browser.
 ```
 
-Type your first prompt. The model starts in your browser and the preview appears beside the chat. When you are ready, choose **Publish**.
+Try a small rule-based application first. Select the local model or a configured provider, inspect the proposed rules, and preview before approving proof or publication. A cloud request may transmit data to the selected provider; do not supply secrets in the prompt. No live browser journey was executed for this documentation revision.
 
 Want to see the proof engine on its own? The [kernel page](https://uor-foundation.github.io/foundry/app/) runs the core that decides when an app may move to the next step and what it may access. Before it answers, it checks that the bytes are authentic, the proof is attached, and every example gives its proved answer. Type `drafting check` and it answers `checked`.
 
@@ -86,7 +85,7 @@ Want to see the proof engine on its own? The [kernel page](https://uor-foundatio
 
 ## What Prism Foundry proves about itself
 
-Prism Foundry holds itself to the same standard. Lean proves each of these for every request:
+Prism Foundry holds itself to the same standard. The registered kernel properties below are scoped to their modeled request domains. For example, the phase/event theorem explicitly restricts phase to <5 and event to <8. Inspect [the theorem source](app/src/ForgeKernelProofs.lex.tex) and the conformance evidence; this table does not claim whole-product runtime correctness.
 
 | Promise | ID |
 |---|---|
@@ -104,7 +103,7 @@ Prism Foundry holds itself to the same standard. Lean proves each of these for e
 
 ## Verify it yourself
 
-Every published app is one file, a holo, that holds the app, its rules, its proof, and how it was built. Its name comes from its contents, so changing one byte changes the name. Open any holo on any device with [`holo.html`](https://uor-foundation.github.io/foundry/holo.html), or check one offline:
+The supported publication profile packages a holo with content-addressed artifacts and associated evidence. The [studio publication path](studio/README.md) describes its archive composer and validator. Use a compatible artifact with [`holo.html`](https://uor-foundation.github.io/foundry/holo.html), or inspect a locally built artifact:
 
 ```bash
 npx prism-code inspect app/.prism/build/*/*.holo
@@ -112,7 +111,7 @@ npx prism-code inspect app/.prism/build/*/*.holo
 
 Words used here:
 
-* **Formal verification** is proving code correct with mathematics.
+* **Formal verification** establishes a precise property of a specified model under its assumptions.
 * **Lean** is the proof checker that does it.
 * **Holo** is a self-verifying app in one file.
 * **Grant** is your explicit permission for one action.
@@ -125,7 +124,7 @@ You need Git, Docker with Buildx, and a devcontainer client.
 
 ```bash
 git clone https://github.com/UOR-Foundation/foundry
-cd forge
+cd foundry
 # open in the devcontainer, then:
 just vv      # the whole gate: format, model, lint, tests, audits, proved build
 ```
