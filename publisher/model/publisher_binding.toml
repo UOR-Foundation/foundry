@@ -1,0 +1,85 @@
+# model/publisher_binding.toml --- Accepted producer release binding,
+# complete artifact-tree verification, and platform scope integrity.
+#
+# Conformance ID: PB-01 (suite: publisher-binding)
+
+spec = "foundry/publisher-binding/1"
+stage = "staged-core"
+
+[policy]
+require_exact_producer_binding = true
+require_full_artifact_tree_closure = true
+require_pre_publication_evidence_verification = true
+prohibit_premature_platform_acceptance = true
+prohibit_draft_preview_substitutes = true
+prohibit_unverified_payloads = true
+
+[producer_identity]
+name = "uor-foundry-producer"
+version = "0.1.0"
+stage = "staged-core"
+repository = "https://github.com/UOR-Foundation/uor-foundry"
+commit = "0aaf615923fd9b464b555f80cfa36aa5da6d98ed"
+architecture = "x86_64-unknown-linux-gnu"
+compiler = "rustc 1.83.0"
+locked_sdk_image = "ghcr.io/uor-foundation/prismpm-sdk-candidate@sha256:60226bc791d4c0e5613402a6be7e63f4963d3faf7f327befcf56fc0e41d0ce21"
+
+[artifact_tree]
+tree_digest = "sha256:7b32237988c5c0831a374a795d00fae31c0e93871fd99a22f227c64ac96dd7db"
+run_1_tree_digest = "sha256:7b32237988c5c0831a374a795d00fae31c0e93871fd99a22f227c64ac96dd7db"
+run_2_tree_digest = "sha256:7b32237988c5c0831a374a795d00fae31c0e93871fd99a22f227c64ac96dd7db"
+reproducible_equality = "BIT_FOR_BIT_IDENTICAL"
+
+[[artifacts]]
+path = "app.css"
+mime_type = "text/css"
+size_bytes = 804
+sha256 = "sha256:93a8e4a6a873f55f56a7adb3a55a49912bdcddd740b1af52f9a27f1403ea0279"
+
+[[artifacts]]
+path = "app.js"
+mime_type = "application/javascript"
+size_bytes = 3637
+sha256 = "sha256:2a5749531966b54fc67e41bcd781d375a42349c392145e85882fb97d3b12c8f8"
+
+[[artifacts]]
+path = "index.html"
+mime_type = "text/html"
+size_bytes = 913
+sha256 = "sha256:a001ac1fb183b2158ec773c8436f409e80cfe4b788cf7deb16f48d7309d11dca"
+
+[[artifacts]]
+path = "prism_foundry_web.js"
+mime_type = "application/javascript"
+size_bytes = 6300
+sha256 = "sha256:934556d47c4e35be39a73ea5c3e5a0d6159fc8455a4867bedfea595ee7d10ac4"
+
+[[artifacts]]
+path = "prism_foundry_web_bg.wasm"
+mime_type = "application/wasm"
+size_bytes = 34948
+sha256 = "sha256:33f7ca6c8ff1bbf9832984210cc6b3b8965a823d2505e4a959bb21e18989dac7"
+
+[[artifacts]]
+path = "provenance.json"
+mime_type = "application/json"
+size_bytes = 656
+sha256 = "sha256:3ca65ccdd7f985a5efb4a5571507785cc2ccb2aef90777b3944d4b19a3ffa144"
+
+[pre_publication_evidence]
+release_state = "PRODUCER_READY"
+binding_digest = "sha256:91bf34020a5664bead868fbfa89196b6e41bf1684fa6e3f8484196c342ebcb92"
+signing_authority = "uor:authority:producer-pipeline-01"
+signature = "ed25519:6c53579899aa125bcad88219c158913619082beae7236abdc011855e780769ba187f5d688cf62529adcd28827367c3b246a4da9052b610c37562846f481c4e01"
+
+[scope_integrity]
+producer_stage = "staged-core"
+platform_acceptance_claimed = false
+publisher_scope = "browser-publication-bootstrap"
+target_deployment_url = "https://uor-foundation.github.io/foundry-web/"
+required_live_checks = [
+    "DEP-CHK-01",
+    "DEP-CHK-02",
+    "DEP-CHK-03",
+    "DEP-CHK-04"
+]
