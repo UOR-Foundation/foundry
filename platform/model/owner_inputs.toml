@@ -1,0 +1,10 @@
+# No organization, administrator or external approval is seeded by the platform.
+# Organization-specific authority must come from actual enrollment and evidence.
+spec = "foundry/owner-inputs/1"
+organizations = []
+
+[reference_requirements]
+organization_display_name = "UOR Foundation"
+mission = "The democratization of technology for the well-being of humanity"
+operating_model = "Citizen Gardens"
+first_foundry_includes_headquarters = true
