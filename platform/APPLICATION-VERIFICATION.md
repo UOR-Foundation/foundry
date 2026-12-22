@@ -104,7 +104,7 @@ SHA-256-verified bytes from the preserved local PrismPM content-addressed
 cache without changing a pin or skipping an oracle.
 Fresh-client retrieval of those locked inputs still requires an upstream
 distribution correction; preserved local cache bytes do not prove that path.
-[Hosted bootstrap 35107899416](https://github.com/UOR-Foundation/uor-foundry/actions/runs/35107899416)
+[Hosted bootstrap 35107899416](https://github.com/The-UOR-Foundation-Archive/uor-foundry/actions/runs/35107899416)
 confirmed this at `75cd64f3d208d9eaec1db0e71918e505af238caf`: both AMD64 and
 ARM64 passed Buildx, native bootstrap, and template/SDK lock checks, then
 failed `PP5401` fetching the pinned crates.io OSV archive after four HTTP 404
@@ -149,7 +149,7 @@ Raw diagnostics and results are retained under ignored `target/` as
 Source inspection, not execution or accepted conformance:
 
 - On 16 September 2026, remote `uor-foundry` remained
-  [`c226fdee`](https://github.com/UOR-Foundation/uor-foundry/tree/c226fdee098cb82841d7562f2cb7f44be4420869):
+  [`c226fdee`](https://github.com/The-UOR-Foundation-Archive/uor-foundry/tree/c226fdee098cb82841d7562f2cb7f44be4420869):
   then bootstrap-only, without an organizational model or SDK lock. Kappa's remote
   head still matched the revision below; it has no browser/Prism service package.
 - Kappa [2af86560](https://github.com/UOR-Foundation/kappa-registry/tree/2af86560a177fc9651b6c0e92e7974140ed77dd5)
@@ -217,7 +217,7 @@ and last-replica-loss evidence against its modeled recovery obligations.
   support `/foundry-web/`; `app.uor.foundation` DNS is not a prerequisite.
 - Whitespace checks passed; inherited agent policy, bootstrap workflow, and
   generated conformance document remain byte-identical to the template.
-- [CI at a006253](https://github.com/UOR-Foundation/foundry-web/actions/runs/34928559731)
+- [CI at a006253](https://github.com/The-UOR-Foundation-Archive/foundry-web/actions/runs/34928559731)
   failed on both architectures because `prismpm.lock` is absent. No gate was
   disabled and no SDK or application acceptance was claimed.
 - The PrismPM source devcontainer's `cargo xtask package-api` fails to resolve

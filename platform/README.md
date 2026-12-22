@@ -5,13 +5,20 @@
 
 # UOR Foundry
 
+> This directory is the former `UOR-Foundation/uor-foundry` repository, imported into
+> `UOR-Foundation/foundry` at `08f861ba5d7756ebaf716b66b8fda3bcc89e0290`. "This repository"
+> below means this directory. The portal publisher, formerly `foundry-web`, is
+> [`../publisher/`](../publisher/). The archived source, with its issues and pull requests, is
+> <https://github.com/The-UOR-Foundation-Archive/uor-foundry>; see
+> [`../migration-history/`](../migration-history/README.md) to restore its history.
+
 Organizations need a reliable way to manage people, permissions, shared work,
 and records without relying on a privileged pre-seeded account. UOR Foundry
 models that platform with verifiable application rules. The model and
 requirements exist, but the functional platform is not accepted as complete.
 Start with the evaluator path below; this is not a ready-to-install service.
 
-[Evaluate the project](#evaluate-the-project) · [Current status](#status) · [Product contract](SPEC.md) · [Implementation gaps](IMPLEMENTATION.md) · [Application evidence](APPLICATION-VERIFICATION.md) · [Portal publisher](https://github.com/UOR-Foundation/foundry-web) · [Repository policy](AGENTS.md)
+[Evaluate the project](#evaluate-the-project) · [Current status](#status) · [Product contract](SPEC.md) · [Implementation gaps](IMPLEMENTATION.md) · [Application evidence](APPLICATION-VERIFICATION.md) · [Portal publisher](../publisher/) · [Repository policy](AGENTS.md)
 
 [![Product status: not yet accepted](https://img.shields.io/badge/product-not%20yet%20accepted-718096)](#status) [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-718096)](LICENSE-MIT)
 
@@ -25,7 +32,7 @@ This repository owns the platform's services, organization lifecycle, workflows,
 scoped authority and portal Views. PrismPM and prism-stdlib generate and validate
 its artifacts against adopted standards. The required contract is [SPEC.md](SPEC.md).
 
-[foundry-web](https://github.com/UOR-Foundation/foundry-web) publishes the exact
+[foundry-web](../publisher/) publishes the exact
 verified and authorized portal release, then verifies its live deployment.
 It does not maintain another implementation of the platform or its services.
 Generic SDK capabilities belong upstream.
@@ -62,7 +69,7 @@ ordinary organization creation. Every other service and control in
 artifacts, independent acceptance evidence and authorized producer handoff.
 
 PrismPM is consumed as an SDK, following
-[Calculator](https://github.com/UOR-Foundation/calculator-example).
+[Calculator](https://github.com/The-UOR-Foundation-Archive/calculator-example).
 
 The SDK/template binding selects an authenticated development candidate.
 Reviewed development infrastructure belongs on `main` after the complete
@@ -72,7 +79,7 @@ requirements. Source checkouts and host tools are not substitutes for the
 locked SDK.
 
 This branch preserves the application work and complete acceptance gates of
-[PR #3](https://github.com/UOR-Foundation/uor-foundry/pull/3), without narrowing
+[PR #3](https://github.com/The-UOR-Foundation-Archive/uor-foundry/pull/3), without narrowing
 the product requirements in [SPEC.md](SPEC.md). Passing development
 infrastructure checks is not application or production acceptance.
 

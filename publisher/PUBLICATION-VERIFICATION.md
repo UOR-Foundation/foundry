@@ -138,7 +138,7 @@ The locked SDK lock check and all 60 wrapper cases also pass as a non-root user.
 
 ### SDK error diagnostic falsification (2026-11-22)
 
-Exact exercise: [run 45000666346](https://github.com/UOR-Foundation/foundry-web/actions/runs/45000666346) at source branch head; the publisher's existing
+Exact exercise: [run 45000666346](https://github.com/The-UOR-Foundation-Archive/foundry-web/actions/runs/45000666346) at source branch head; the publisher's existing
 immutable SDK verification and signature checks were not changed.
 
 - **Planted defect:** replace only `scripts/publication-sdk.mjs` with

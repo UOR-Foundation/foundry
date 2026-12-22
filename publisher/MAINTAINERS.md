@@ -1,6 +1,6 @@
 # Maintainer directory
 
-Repository: [UOR-Foundation/foundry-web](https://github.com/UOR-Foundation/foundry-web)
+Repository: [UOR-Foundation/foundry-web](https://github.com/The-UOR-Foundation-Archive/foundry-web), archived; now the `publisher/` directory of `UOR-Foundation/foundry`
 
 Evidence checked on 2026-11-24. This directory identifies accepted
 contributors based on merged GitHub pull requests, without appointing
@@ -22,8 +22,8 @@ historical census or a list of appointed maintainers.
 
 | GitHub identity | Accepted work | Evidence |
 | --- | --- | --- |
-| @Knapp-Kevin | Publisher SDK pull failure reporting | [Merged PR #50](https://github.com/UOR-Foundation/foundry-web/pull/50) |
-| @afflom | Live publisher deployment acceptance and incident response | [Merged PR #43](https://github.com/UOR-Foundation/foundry-web/pull/43) |
+| @Knapp-Kevin | Publisher SDK pull failure reporting | [Merged PR #50](https://github.com/The-UOR-Foundation-Archive/foundry-web/pull/50) |
+| @afflom | Live publisher deployment acceptance and incident response | [Merged PR #43](https://github.com/The-UOR-Foundation-Archive/foundry-web/pull/43) |
 
 ## Maintaining this record
 
