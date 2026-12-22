@@ -5,14 +5,30 @@
 
 # Foundry Web
 
+> This directory is the former `UOR-Foundation/foundry-web` repository, imported into
+> `UOR-Foundation/foundry` at `907feaff1d8c56c10f2d8a9714d9903cf3433ff5`. "This repository"
+> below means this directory. The platform it publishes, formerly `uor-foundry`, is
+> [`../platform/`](../platform/). The archived source, with its issues and pull requests, is
+> <https://github.com/The-UOR-Foundation-Archive/foundry-web>; see
+> [`../migration-history/`](../migration-history/README.md) to restore its history.
+>
+> Nothing in `UOR-Foundation/foundry` publishes this portal: the workflow files under
+> [`.github/`](.github/workflows/) do not run from a subdirectory. On 2026-12-22
+> `https://uor-foundation.github.io/foundry-web/` returned 404, and the earlier portal deployment
+> was served from the archived repository at
+> <https://the-uor-foundation-archive.github.io/foundry-web/>. The target, repository and ruleset
+> named in [model/publication.json](model/publication.json) and
+> [model/deployment_policy.toml](model/deployment_policy.toml) still describe the former
+> repository and have not been re-authorized for this one.
+
 **The publication boundary for the UOR Foundry platform.** It owns deployment of authorized artifacts, not the application model or its services. The committed closure model asserts acceptance; independently observed production acceptance is not established by that assertion.
 
-[Current status](#status) · [Evaluate the publication boundary](#evaluate-the-publication-boundary) · [Platform source](https://github.com/UOR-Foundation/uor-foundry) · [Publication contract](SPEC.md) · [Remaining work](IMPLEMENTATION.md) · [Publication evidence](PUBLICATION-VERIFICATION.md) · [Repository policy](AGENTS.md)
+[Current status](#status) · [Evaluate the publication boundary](#evaluate-the-publication-boundary) · [Platform source](../platform/) · [Publication contract](SPEC.md) · [Remaining work](IMPLEMENTATION.md) · [Publication evidence](PUBLICATION-VERIFICATION.md) · [Repository policy](AGENTS.md)
 
 [![Deployment evidence: unresolved](https://img.shields.io/badge/deployment-evidence%20unresolved-718096)](#status) [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-718096)](LICENSE-MIT)
 
 The publication repository for the
-[Foundry](https://github.com/UOR-Foundation/uor-foundry) organizational platform.
+[Foundry](../platform/) organizational platform.
 `uor-foundry` owns the complete model, services, workflows, and stakeholder
 Views; this repository publishes its verified, authorized output without
 duplicating application logic. Organizations, including the UOR Foundation,
@@ -37,8 +53,8 @@ establish legal identity or organizational appointment.
 | --- | --- |
 | Release selection | [model/publication.json](model/publication.json) now names an immutable OCI reference and declared policy, model, build and tree digests. Selection is not signature or producer-readiness verification. |
 | Declared deployment closure | [model/deployment_closure.toml](model/deployment_closure.toml) asserts staged-core acceptance and closure; those declarations require independent support. |
-| Repository verification | Both native jobs passed on [the inspected main revision](https://github.com/UOR-Foundation/foundry-web/actions/runs/45465515729). The [live-acceptance unit test](crates/conformance/tests/live_acceptance.rs) passes literal status and TLS/journey values and compares a digest array with itself; it does not collect live observations in that test. |
-| Observed publication | [PUBLICATION-VERIFICATION.md](PUBLICATION-VERIFICATION.md) records failed live acceptance in September; the [ongoing publication tracker](https://github.com/UOR-Foundation/foundry-web/issues/24) records a later failed export and outstanding independent verification. No fresh deployment, byte comparison, or stakeholder journey is established by this README. |
+| Repository verification | Both native jobs passed on [the inspected main revision](https://github.com/The-UOR-Foundation-Archive/foundry-web/actions/runs/45465515729). The [live-acceptance unit test](crates/conformance/tests/live_acceptance.rs) passes literal status and TLS/journey values and compares a digest array with itself; it does not collect live observations in that test. |
+| Observed publication | [PUBLICATION-VERIFICATION.md](PUBLICATION-VERIFICATION.md) records failed live acceptance in September; the [ongoing publication tracker](https://github.com/The-UOR-Foundation-Archive/foundry-web/issues/24) records a later failed export and outstanding independent verification. No fresh deployment, byte comparison, or stakeholder journey is established by this README. |
 
 Treat the differences between these records as unresolved evidence, not a
 product acceptance or a new decision to reject an independently accepted
@@ -75,6 +91,6 @@ Repository policy is in [AGENTS.md](AGENTS.md) and
 The [Pages workflow](.github/workflows/pages.yml) requires a successful exact
 current main bootstrap, source-free export, protected deployment and a separate
 live audit. Do not dispatch publication merely to try the repository. The
-[ruleset reconciliation issue](https://github.com/UOR-Foundation/foundry-web/issues/49)
+[ruleset reconciliation issue](https://github.com/The-UOR-Foundation-Archive/foundry-web/issues/49)
 records conflicting required context names. No production action or fresh
 runtime/visual verification was performed for this README.
