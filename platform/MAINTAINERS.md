@@ -1,6 +1,6 @@
 # Maintainer directory
 
-Repository: [UOR-Foundation/uor-foundry](https://github.com/UOR-Foundation/uor-foundry)
+Repository: [UOR-Foundation/uor-foundry](https://github.com/The-UOR-Foundation-Archive/uor-foundry), archived; now the `platform/` directory of `UOR-Foundation/foundry`
 
 Evidence date: 2026-11-24. This file records verifiable accepted
 contributions and existing routing; it is not an appointment or a grant
@@ -19,8 +19,8 @@ These are samples of merged non-bot PRs, not a complete historical census.
 
 | GitHub account | Accepted work | Source |
 | --- | --- | --- |
-| @Knapp-Kevin | README role and PNG placeholder | [Merged PR #113](https://github.com/UOR-Foundation/uor-foundry/pull/113) |
-| @afflom | Foundation repository standardization | [Merged PR #112](https://github.com/UOR-Foundation/uor-foundry/pull/112) |
+| @Knapp-Kevin | README role and PNG placeholder | [Merged PR #113](https://github.com/The-UOR-Foundation-Archive/uor-foundry/pull/113) |
+| @afflom | Foundation repository standardization | [Merged PR #112](https://github.com/The-UOR-Foundation-Archive/uor-foundry/pull/112) |
 
 ## Maintenance
 
