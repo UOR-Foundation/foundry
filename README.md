@@ -80,6 +80,11 @@ Want to see the proof engine on its own? The [kernel page](https://uor-foundatio
 | Studio | The app builder: chat, preview, publish | [`studio/`](studio/) |
 | Kernel | The proved core that governs every step | [`app/`](app/) |
 | Promises | Every rule, registered with a scenario and a test | [`model/`](model/), [`features/`](features/) |
+| Platform | The organization platform model (formerly `uor-foundry`), with its own gate. Not accepted as a functional release | [`platform/`](platform/) |
+| Publisher | The publication boundary for the platform's portal (formerly `foundry-web`), with its own gate. Not deployed from this repository | [`publisher/`](publisher/) |
+| Imported histories | Bundles that restore the platform's and publisher's original `main` histories | [`migration-history/`](migration-history/) |
+
+The platform and the publisher keep their own Cargo workspace, SDK lock and `just vv` gate, run from inside their directory. The root gate, the root workflows and the Pages site do not build or publish them, and the workflow files kept under `platform/.github/` and `publisher/.github/` do not run here.
 
 <p align="right">(<a href="#top">back to top</a>)</p>
 
