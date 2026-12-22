@@ -25,3 +25,12 @@ export function isPrismIdRelay(address) {
     return (url.origin === "https://ntfy.sh" || url.origin === "wss://ntfy.sh") && !url.username && !url.password && /^\/prism-[0-9a-f]{58}(\/json|\/ws)?$/.test(url.pathname);
   } catch { return false; }
 }
+
+// Home's Featured row (FoundryExperience.homeIsAWorkspace): the App Store's published Discover picks and their
+// covers, read from the store beside this site. Nothing is sent; nothing else of the store's is reached.
+export function isStorePick(address) {
+  try {
+    const url = new URL(address);
+    return url.origin === "https://uor-foundation.github.io" && !url.search && !url.hash && /^\/prism-app-store\/(featured\.json|covers\/[0-9a-f]{64}\.jpg)$/.test(url.pathname);
+  } catch { return false; }
+}

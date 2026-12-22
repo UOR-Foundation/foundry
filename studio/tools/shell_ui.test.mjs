@@ -124,13 +124,16 @@ test("studio/experience: centred popups, golden measures, tools on Settings, a q
   assert.ok(selector.includes('className="w-72 p-1.5"') && model.includes('className="w-72 p-1.5"'));
   // Before the first app, the floor holds the gallery's templates rather than nothing.
   const floor = read("../vendor/prism/hologram.screens/FeaturedAppShowcase.tsx");
-  assert.ok(floor.includes("featuredApps") && floor.includes("Browse all"));
-  // Six preset apps, each with a sentence, a hue and a link to fill in; the covers are drawn, never fetched.
+  assert.ok(floor.includes("featuredOnHome") && floor.includes("Browse all"));
+  // Featured is the App Store's Discover picks, read from the list the store publishes, with no presets of its own
+  // (featured_apps.test.mjs reads that list); the floor shows the first four and opens each in the App Store.
   const preset = read("../shell/featured-apps.mjs");
-  assert.equal(preset.split("    id: ").length - 1, 6, "the floor shows other than six apps");
-  for (const field of ["name:", "by:", "sentence:", "tag:", "idea:", "hue:", "url:"]) assert.ok(preset.includes(field), field);
+  assert.equal(/\bid: "|idea: "/.test(preset), false, "the floor keeps preset apps of its own beside the store's");
   assert.ok(preset.includes("export const featuredOnHome = 4;"), "the floor shows other than four of them");
-  assert.ok(floor.includes("slice(0, featuredOnHome)") && floor.includes('{app.url ? "Published" : "Coming soon"}'));
+  assert.ok(floor.includes("slice(0, featuredOnHome)") && floor.includes("loadFeatured()"), "the floor no longer reads the store's list");
+  assert.equal(floor.includes("Coming soon"), false, "a featured card still waits for a link");
+  assert.ok(floor.includes('navigate({ to: "/store", search: { app: app.holo } as never })'), "a featured app no longer opens in the App Store");
+  assert.ok(spec.includes("read from the list the store publishes beside itself"), "the spec no longer says where Featured comes from");
   // Four ways to look at the floor, and a star that keeps a card, in this browser alone.
   for (const label of ["<span>Search</span>", '"featured", "Featured"', '"mine", "My apps"', '"saved", "Bookmarked"']) assert.ok(floor.includes(label), label);
   assert.ok(floor.includes('const BOOKMARKS = "foundry:bookmarks"') && floor.includes("window.localStorage"));
@@ -178,3 +181,22 @@ test("each approval explains why, then how, then what, in plain words, and still
   for (const source of [preview]) for (const word of ["UTF-8", "module prefixes", "Credential:", "bounded retries", "aborts", "executes generated code"]) assert.equal(source.includes(word), false, word);
 });
 
+
+test("home: Featured reads the App Store's own list, as the store wrote it, and refuses any other", async () => {
+  const { featuredList, readFeatured, loadFeatured } = await import("../shell/featured-apps.mjs");
+  const sha = "c3".repeat(32), mark = "data:image/svg+xml,%3Csvg%2F%3E";
+  const pick = { name: "EchoBraid", owner: "Casey-allard", line: "A learning companion", category: "Education", live: "https://casey-allard.github.io/EchoBraid/", holo: { sha256: sha }, external: false, cover: `covers/${sha}.jpg`, icon: mark };
+  const game = { ...pick, name: "Serpent", live: "https://afflom.github.io/prism-serpent/", holo: null, external: true, cover: null };
+  const list = (apps) => ({ spec: "prism-app-store/featured/1", apps });
+  assert.equal(featuredList, "https://uor-foundation.github.io/prism-app-store/featured.json");
+  const [serpent, echo] = readFeatured(list([game, pick]));
+  assert.deepEqual(echo, { id: sha, name: "EchoBraid", by: "Casey-allard", sentence: "A learning companion", tag: "Education", hue: 0xc3c3 % 360, holo: sha, url: pick.live, verified: true, cover: `https://uor-foundation.github.io/prism-app-store/covers/${sha}.jpg` });
+  assert.deepEqual([serpent.holo, serpent.verified, serpent.cover, serpent.id], [null, false, mark, `site:${game.live}`], "an unverified game opens its own site and shows the store's mark");
+  for (const bad of [null, { ...list([pick]), spec: "prism-app-store/featured/2" }, list("apps"), list([{ ...pick, live: "http://x.org/" }]), list([{ ...pick, live: "javascript:alert(1)" }]), list([{ ...pick, holo: { sha256: "no" } }]), list([{ ...pick, cover: "../evil.jpg" }]), list([{ ...pick, icon: "data:text/html,x" }]), list([{ ...pick, name: "" }])])
+    assert.throws(() => readFeatured(bad), /featured list refused/, JSON.stringify(bad));
+  let asked = 0;
+  await assert.rejects(loadFeatured(async () => (asked++, { ok: false, status: 404, json: async () => ({}) })), /refused: 404/);
+  const serve = async (url) => (asked++, assert.equal(url, featuredList), { ok: true, json: async () => list([pick]) });
+  assert.equal(await loadFeatured(serve), await loadFeatured(serve), "the list is read again on every look");
+  assert.equal(asked, 2, "a failed read is kept, or a good one is not");
+});

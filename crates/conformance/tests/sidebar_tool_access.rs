@@ -79,7 +79,7 @@ fn theater_fa_92() {
     for token in [
         "useCurrentAppUrl(",
         "runApp(",
-        "featuredApps as Featured[]",
+        "(store.apps ?? []).map(",
         "useBookmarks()",
         "<Cover hue=",
         r#"data-slot="home-featured-views""#,
