@@ -58,8 +58,9 @@ verification gate, not a production installation or functional release receipt.
 ## Status
 
 Neither the functional core nor the full platform is accepted. The current
-`src/Foundry.lex.tex` entry points echo their inputs; imported model declarations
-and prototype tests do not implement the required application journeys.
+`src/Foundry.lex.tex` entry point, `dispatchBytes`, only returns valid text
+behind a fixed draft notice; model declarations and prototype tests do not
+implement the required application journeys.
 [IMPLEMENTATION.md](IMPLEMENTATION.md) records the audited corrections.
 
 The authorized first release requires real identity, roles, shared workspaces,
@@ -69,7 +70,7 @@ ordinary organization creation. Every other service and control in
 artifacts, independent acceptance evidence and authorized producer handoff.
 
 PrismPM is consumed as an SDK, following
-[Calculator](https://github.com/The-UOR-Foundation-Archive/calculator-example).
+[Calculator](https://github.com/UOR-Foundation/prismpm/tree/main/examples/calculator-example).
 
 The SDK/template binding selects an authenticated development candidate.
 Reviewed development infrastructure belongs on `main` after the complete
@@ -78,7 +79,7 @@ portal for production release; publication retains its separate acceptance
 requirements. Source checkouts and host tools are not substitutes for the
 locked SDK.
 
-This branch preserves the application work and complete acceptance gates of
+This directory keeps the application work and complete acceptance gates of the merged
 [PR #3](https://github.com/The-UOR-Foundation-Archive/uor-foundry/pull/3), without narrowing
 the product requirements in [SPEC.md](SPEC.md). Passing development
 infrastructure checks is not application or production acceptance.

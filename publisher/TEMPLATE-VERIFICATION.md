@@ -1,7 +1,7 @@
 # Template repository verification
 
 This repository's `just vv` instantiates the universal verification policy in
-`VERIFICATION.md` for the empty template itself.
+`VERIFICATION.md` for the publisher. This record began in the UOR template.
 
 | `just` recipe | Enforces | ID classes |
 | --- | --- | --- |
@@ -14,9 +14,9 @@ This repository's `just vv` instantiates the universal verification policy in
 | `just deny` | R6 over the dependency graph | --- |
 | `just template-check` | immutable SDK selection, template drift, and bootstrap least privilege | --- |
 
-The register is empty, so its anti-vacuity check is armed rather than claiming
-that features exist. It becomes an error as soon as an ID, scenario, or test is
-added without the other two.
+The register in `model/ids.toml` is populated, so the meta-gate checks real
+rows, scenarios and tests. It is an error to add an ID, scenario, or test
+without the other two.
 
 ## Planted defects
 

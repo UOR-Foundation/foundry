@@ -35,8 +35,8 @@ duplicating application logic. Organizations, including the UOR Foundation,
 are created through normal modeled workflows. No organization, account, or
 UOR-specific authority is preseeded.
 
-The initial Pages deployment will use GitHub Actions under `/foundry-web/`.
-The default address is `https://uor-foundation.github.io/foundry-web/`;
+The former repository deployed to Pages with GitHub Actions under `/foundry-web/`.
+Its default address was `https://uor-foundation.github.io/foundry-web/`;
 the requested `https://uor.foundation/foundry-web/` routing is not established.
 The future `app.uor.foundation` address is not required for this deployment.
 
@@ -54,7 +54,7 @@ establish legal identity or organizational appointment.
 | Release selection | [model/publication.json](model/publication.json) now names an immutable OCI reference and declared policy, model, build and tree digests. Selection is not signature or producer-readiness verification. |
 | Declared deployment closure | [model/deployment_closure.toml](model/deployment_closure.toml) asserts staged-core acceptance and closure; those declarations require independent support. |
 | Repository verification | Both native jobs passed on [the inspected main revision](https://github.com/The-UOR-Foundation-Archive/foundry-web/actions/runs/45465515729). The [live-acceptance unit test](crates/conformance/tests/live_acceptance.rs) passes literal status and TLS/journey values and compares a digest array with itself; it does not collect live observations in that test. |
-| Observed publication | [PUBLICATION-VERIFICATION.md](PUBLICATION-VERIFICATION.md) records failed live acceptance in September; the [ongoing publication tracker](https://github.com/The-UOR-Foundation-Archive/foundry-web/issues/24) records a later failed export and outstanding independent verification. No fresh deployment, byte comparison, or stakeholder journey is established by this README. |
+| Observed publication | [PUBLICATION-VERIFICATION.md](PUBLICATION-VERIFICATION.md) records failed live acceptance in September; the [publication tracker](https://github.com/The-UOR-Foundation-Archive/foundry-web/issues/24) records a later failed export and outstanding independent verification. No fresh deployment, byte comparison, or stakeholder journey is established by this README. |
 
 Treat the differences between these records as unresolved evidence, not a
 product acceptance or a new decision to reject an independently accepted

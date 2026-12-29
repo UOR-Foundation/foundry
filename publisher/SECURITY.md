@@ -2,7 +2,7 @@
 
 ## Reporting vulnerabilities
 
-Use the [Foundation security policy](https://github.com/UOR-Foundation/.github/blob/main/SECURITY.md) and its published private contact. Do not disclose sensitive details, credentials or user data publicly. Local private advisory availability is NOT_ESTABLISHED.
+Use the [Foundation security policy](https://github.com/UOR-Foundation/.github/blob/main/SECURITY.md) and its published private contact. Do not disclose sensitive details, credentials or user data publicly. Private vulnerability reporting is enabled on `UOR-Foundation/foundry`, which holds this directory: use [Report a vulnerability](https://github.com/UOR-Foundation/foundry/security/advisories/new).
 
 ## Response
 

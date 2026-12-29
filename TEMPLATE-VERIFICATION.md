@@ -1,8 +1,10 @@
 # Template repository verification
 
 This repository's `just vv` instantiates the universal verification policy in
-`VERIFICATION.md` for the template itself, which is a Prism application: the
-template contract checker in `app/`.
+`VERIFICATION.md` for Prism Foundry, whose kernel is the Prism application in
+`app/`. This record began in the UOR template. What it says about the template's
+own contract checker (`TC-01`) is kept as history: Foundry's `app/` holds the
+kernel instead, and `TC-01` is not in its register.
 
 | `just` recipe | Enforces | ID classes |
 | --- | --- | --- |
@@ -12,14 +14,14 @@ template contract checker in `app/`.
 | `just lint` | Clippy at `-D warnings`, every target, every optional feature | --- |
 | `just test` | the workspace suite, including the R3 meta-gate | `CM-02`, `CM-03` |
 | `just deny` | R6 over the dependency graph | --- |
-| `just app` | the Prism application: LexLean format and lock, then `prismpm verify`, which builds the holo and checks it | `TC-01` |
+| `just app` | the Prism application: LexLean format and lock, then `prismpm verify`, which builds the holo and checks it | `FK` |
 
 Each check runs once per `just vv`. `just bdd` runs only the meta-gate while a
 scenario is being written; `just test` already includes it.
 
-The register holds one claim, `TC-01`, so the meta-gate checks a real row, a
-real scenario and a real test. It becomes an error as soon as an ID, scenario,
-or test is added without the other two.
+The register in `model/ids.toml` is populated, so the meta-gate checks real
+rows, real scenarios and real tests. It is an error to add an ID, scenario,
+or test without the other two.
 
 ## Planted defects
 
@@ -238,7 +240,7 @@ outside the SDK image; the SDK checks run in the pull request's bootstrap job.
 
 ## The template contract checker
 
-`app/` is a Prism text application modeled in `app/src/Contract.lex.tex`. Its
+In the template, `app/` is a Prism text application modeled in `app/src/Contract.lex.tex`. Its
 request is 384 bytes: for each universal policy file, in `template.lock`
 `policy_files` order, the locked SHA-256 then the observed SHA-256. It answers
 `conformant`, or `drift:` followed by each drifted path after a space, or

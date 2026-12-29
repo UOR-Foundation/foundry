@@ -21,7 +21,7 @@ non-bot PRs, not a comprehensive historical contribution census.
 | GitHub account | Accepted work | Source |
 | --- | --- | --- |
 | @Knapp-Kevin | Local PNG and README dependency correction | [Merged PR #254](https://github.com/UOR-Foundation/foundry/pull/254) |
-| @humuhumu33 | In-tab admission and elaboration | [Merged PR #249](https://github.com/UOR-Foundation/foundry/pull/249) |
+| @trinityinvestor | In-tab admission and elaboration | [Merged PR #249](https://github.com/UOR-Foundation/foundry/pull/249) |
 | @afflom | Hosted-source permission retirement | [Merged PR #232](https://github.com/UOR-Foundation/foundry/pull/232) |
 
 ## Keeping the directory accurate

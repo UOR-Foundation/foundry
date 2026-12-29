@@ -171,18 +171,18 @@ Only Prism is implemented. Behavior is written in the Prism model (`*.lex.tex`);
 
 | Document | What is inside |
 |---|---|
-| [Spec](openspec/specs/forge-kernel/spec.md) | Every promise, with its reason and example |
+| [Spec](openspec/specs/forge-kernel/spec.md) | The kernel's requirements, each with its reason and example |
 | [Conformance](CONFORMANCE.md) | The generated list of claims |
 | [Agent rules](AGENTS.md) | The six rules and the order of work |
 | [Verification](VERIFICATION.md) | What the gate accepts |
 | [Template contract](TEMPLATE-CONTRACT.md) | Inherited policy files |
-| [Identity](identity/README.md) | Passkey sign-in with no server to trust |
+| [Identity](identity/README.md) | Prism ids: an id made in the browser, with no sign-in and no account server |
 
 <p align="right">(<a href="#top">back to top</a>)</p>
 
 ## Community and acknowledgments
 
-Join the [Discord](https://discord.gg/ZwuZaNyuve), or open an issue on GitHub. Prism Foundry is built with [PrismPM](https://github.com/UOR-Foundation/PrismPM), [LexLean](https://github.com/UOR-Foundation/LexLean) and [prism-code](https://www.npmjs.com/package/prism-code), on the work of the [UOR Foundation](https://uor.foundation/), and opens in the same frame as [Hologram OS](https://github.com/Hologram-Technologies/hologram-os).
+Join the [Discord](https://discord.gg/ZwuZaNyuve), or open an issue on GitHub. Prism Foundry is built with [PrismPM](https://github.com/UOR-Foundation/prismpm), [LexLean](https://github.com/UOR-Foundation/lexlean) and [prism-code](https://www.npmjs.com/package/prism-code), on the work of the [UOR Foundation](https://uor.foundation/), and opens in the same frame as [Hologram OS](https://github.com/Hologram-Technologies/hologram-os).
 
 ## License
 

@@ -1,6 +1,6 @@
 # Maintainer directory
 
-Repository: [UOR-Foundation/uor-foundry](https://github.com/The-UOR-Foundation-Archive/uor-foundry), archived; now the `platform/` directory of `UOR-Foundation/foundry`
+Repository: [UOR-Foundation/uor-foundry](https://github.com/The-UOR-Foundation-Archive/uor-foundry), archived; now the `platform/` directory of `UOR-Foundation/foundry`. The current maintainer directory is the root [MAINTAINERS.md](../MAINTAINERS.md)
 
 Evidence date: 2026-11-24. This file records verifiable accepted
 contributions and existing routing; it is not an appointment or a grant
@@ -8,7 +8,8 @@ of GitHub or Discord privileges.
 
 ## Ownership routing and authority
 
-- Existing [CODEOWNERS](.github/CODEOWNERS) entry: `* @afflom`.
+- Existing [CODEOWNERS](.github/CODEOWNERS) entry: `* @afflom`. GitHub reads only the
+  root [CODEOWNERS](../.github/CODEOWNERS), which has the same entry.
 - An accountable owner's formal, repository-specific acceptance of maintainer
   appointments and role scopes: **NOT_ESTABLISHED by this directory**.
 - CODEOWNERS alone does not require approving reviews or establish appointments.
