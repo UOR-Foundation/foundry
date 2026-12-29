@@ -1,6 +1,6 @@
 # Maintainer directory
 
-Repository: [UOR-Foundation/foundry-web](https://github.com/UOR-Foundation/foundry-web)
+Repository: [UOR-Foundation/foundry-web](https://github.com/The-UOR-Foundation-Archive/foundry-web), archived; now the `publisher/` directory of `UOR-Foundation/foundry`. The current maintainer directory is the root [MAINTAINERS.md](../MAINTAINERS.md)
 
 Evidence checked on 2026-11-24. This directory identifies accepted
 contributors based on merged GitHub pull requests, without appointing
@@ -9,7 +9,8 @@ maintainers or granting GitHub or Discord access.
 ## Ownership and responsibility
 
 - Root `MAINTAINERS.md` presence before this proposal: **ABSENT**.
-- `.github/CODEOWNERS` on current `main`: **ABSENT**.
+- `.github/CODEOWNERS` on the source repository's `main` at that date: **ABSENT**.
+  The root [CODEOWNERS](../.github/CODEOWNERS), `* @afflom`, now covers this directory.
 - Accountable owner, accepted maintainer appointments, scopes, and amendment
   authority: **NOT_ESTABLISHED by the available evidence in this directory**.
 - Repo tier and branch protection: maintain separately through approved
@@ -22,8 +23,8 @@ historical census or a list of appointed maintainers.
 
 | GitHub identity | Accepted work | Evidence |
 | --- | --- | --- |
-| @Knapp-Kevin | Publisher SDK pull failure reporting | [Merged PR #50](https://github.com/UOR-Foundation/foundry-web/pull/50) |
-| @afflom | Live publisher deployment acceptance and incident response | [Merged PR #43](https://github.com/UOR-Foundation/foundry-web/pull/43) |
+| @Knapp-Kevin | Publisher SDK pull failure reporting | [Merged PR #50](https://github.com/The-UOR-Foundation-Archive/foundry-web/pull/50) |
+| @afflom | Live publisher deployment acceptance and incident response | [Merged PR #43](https://github.com/The-UOR-Foundation-Archive/foundry-web/pull/43) |
 
 ## Maintaining this record
 

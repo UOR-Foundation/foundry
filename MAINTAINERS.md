@@ -8,7 +8,8 @@ or a mapping of GitHub accounts to Discord identities.
 
 ## Ownership routing
 
-- Current [CODEOWNERS](.github/CODEOWNERS) contains `* @afflom`.
+- Current [CODEOWNERS](.github/CODEOWNERS) contains `* @afflom` (read again on
+  2026-12-29).
 - Formal accountable-owner acceptance and maintainer appointment scopes are
   **NOT_ESTABLISHED by this directory**.
 - CODEOWNERS routing is not evidence of required approving review enforcement.
@@ -21,7 +22,7 @@ non-bot PRs, not a comprehensive historical contribution census.
 | GitHub account | Accepted work | Source |
 | --- | --- | --- |
 | @Knapp-Kevin | Local PNG and README dependency correction | [Merged PR #254](https://github.com/UOR-Foundation/foundry/pull/254) |
-| @humuhumu33 | In-tab admission and elaboration | [Merged PR #249](https://github.com/UOR-Foundation/foundry/pull/249) |
+| @trinityinvestor | In-tab admission and elaboration | [Merged PR #249](https://github.com/UOR-Foundation/foundry/pull/249) |
 | @afflom | Hosted-source permission retirement | [Merged PR #232](https://github.com/UOR-Foundation/foundry/pull/232) |
 
 ## Keeping the directory accurate

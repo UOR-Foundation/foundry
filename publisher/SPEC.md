@@ -1,7 +1,7 @@
 # Foundry publication requirements
 
 The complete product contract belongs to
-[uor-foundry](https://github.com/UOR-Foundation/uor-foundry/blob/main/SPEC.md).
+[uor-foundry](../platform/SPEC.md).
 This repository publishes that organizational platform; it is not a second
 application model.
 

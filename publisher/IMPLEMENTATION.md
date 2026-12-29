@@ -6,7 +6,7 @@ Chromium, Firefox and WebKit checks observed eight-byte Wasm and Holo fallbacks,
 locally manufactured email proof and accessibility failures. See
 [PUBLICATION-VERIFICATION.md](PUBLICATION-VERIFICATION.md) for reproduction.
 
-[uor-foundry](https://github.com/UOR-Foundation/uor-foundry/blob/main/SPEC.md)
+[uor-foundry](../platform/SPEC.md)
 owns the application; [SPEC.md](SPEC.md) owns this thin publication boundary.
 The original claimed release digests, authority strings and successful journey
 Booleans in prototype models are not observed production evidence.
