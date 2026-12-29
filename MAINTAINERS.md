@@ -8,7 +8,8 @@ or a mapping of GitHub accounts to Discord identities.
 
 ## Ownership routing
 
-- Current [CODEOWNERS](.github/CODEOWNERS) contains `* @afflom`.
+- Current [CODEOWNERS](.github/CODEOWNERS) contains `* @afflom` (read again on
+  2026-12-29).
 - Formal accountable-owner acceptance and maintainer appointment scopes are
   **NOT_ESTABLISHED by this directory**.
 - CODEOWNERS routing is not evidence of required approving review enforcement.
