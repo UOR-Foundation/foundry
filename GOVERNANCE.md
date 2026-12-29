@@ -4,7 +4,7 @@ Apply the [Foundation Framework](https://github.com/UOR-Foundation/.github/blob/
 
 ## Roles
 
-Foundation Organization Owners retain final authority. Accountable repository owner, maintainer scope and independent review authority are NOT_ESTABLISHED. [MAINTAINERS.md](MAINTAINERS.md) records historical evidence, not appointments.
+Foundation Organization Owners retain final authority. The default owner is @afflom, under [D16](https://github.com/UOR-Foundation/.github/blob/main/toc/decisions.md) of the Foundation's decision log; no owner has formally accepted an appointment. Maintainer scope and independent review authority are NOT_ESTABLISHED. [MAINTAINERS.md](MAINTAINERS.md) records historical evidence, not appointments.
 
 ## Decisions
 
