@@ -1,12 +1,14 @@
 // hologram-forge (ours, replaces src/components/FeaturedAppShowcase.tsx; see VENDORED.md): the floor of the
 // home screen. Four ways to look at it, in one row: Search, Featured, My apps, Bookmarked.
 //
-// Featured is the same four Prism apps for every visitor (shell/featured-apps.mjs), so the screen is whole
-// before anything has been made. My apps is what this browser holds. Bookmarked is what the visitor starred;
+// Featured is the Prism App Store's Discover picks, its first four in its order, read once per page from the list the
+// store publishes (shell/featured-apps.mjs, the one place it is read), so Home and the store never disagree; a pick
+// opens in the App Store's window, as the store's own Open does. My apps is what this browser holds. Bookmarked is what the visitor starred;
 // a star is one person's convenience on one device, so it is kept in this browser's own storage, never
-// travels, and is forgotten by a browser that keeps nothing. Nothing here reaches the network.
+// travels, and is forgotten by a browser that keeps nothing. Nothing in this file reaches the network itself.
 //
-// A cover is drawn, not fetched: white light entering the card and leaving it as a spectrum, turned to the
+// A pick's cover is the store's picture of it running, else the store's mark for it. A cover of the visitor's own app
+// with no picture is drawn, not fetched: white light entering the card and leaving it as a spectrum, turned to the
 // app's own hue. Each is a few hundred bytes.
 //
 // This file is given to the build as the source of src/components/FeaturedAppShowcase.tsx, so what it
@@ -24,9 +26,8 @@ import { useAppCard, useAppThumbnails } from "@/hooks/useAppThumbnails";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { sortAppsForShowcase } from "@/lib/sortApps";
-import { featuredApps, featuredOnHome } from "../../hologram.featured-apps.mjs";
+import { featuredOnHome, loadFeatured, type Featured } from "../../hologram.featured-apps.mjs";
 
-type Featured = { id: string; by: string; name: string; sentence: string; tag: string; idea: string; hue: number; url: string };
 type View = "featured" | "mine" | "saved";
 
 const BOOKMARKS = "foundry:bookmarks";
@@ -55,6 +56,13 @@ function useBookmarks() {
     });
   }, []);
   return { kept, toggle };
+}
+
+// The store's picks: null until the list arrives, and failed when it cannot be read (asked again on the next visit).
+function useFeatured() {
+  const [state, setState] = useState<{ apps: Featured[] | null; failed: boolean }>({ apps: null, failed: false });
+  useEffect(() => void loadFeatured().then((apps) => setState({ apps, failed: false }), () => setState({ apps: null, failed: true })), []);
+  return state;
 }
 
 function Cover({ hue }: { hue: number }) {
@@ -158,11 +166,13 @@ export function FeaturedAppShowcase() {
   const [asking, setAsking] = useState(false);
   const [query, setQuery] = useState("");
 
-  const featured = useMemo(() => (featuredApps as Featured[]).slice(0, featuredOnHome), []);
+  const store = useFeatured();
+  const featured = useMemo(() => (store.apps ?? []).slice(0, featuredOnHome), [store.apps]);
   const mine = useMemo(() => sortAppsForShowcase(apps).slice(0, featuredOnHome), [apps]);
   const thumbnails = useAppThumbnails(useMemo(() => mine.map((app) => app.id), [mine]));
 
   const asked = query.trim().toLowerCase();
+  const waiting = view === "featured" && !asked && store.apps === null && !store.failed;
   const matches = (text: string) => !asked || text.toLowerCase().includes(asked);
   const shownFeatured = featured.filter(
     (app) => (view === "saved" ? kept.includes("featured:" + app.id) : view === "featured") && matches(app.name),
@@ -170,11 +180,13 @@ export function FeaturedAppShowcase() {
   const shownMine = mine.filter(
     (app) => (view === "saved" ? kept.includes("app:" + app.id) : view === "mine") && matches(app.name),
   );
-  const nothing = shownFeatured.length === 0 && shownMine.length === 0;
+  const nothing = !waiting && shownFeatured.length === 0 && shownMine.length === 0;
 
+  // A verified pick opens in the App Store's window, by the SHA-256 the store opens it by; a game the store has not
+  // verified opens its own site.
   const take = (app: Featured) => {
-    if (app.url) window.open(app.url, "_blank", "noopener,noreferrer");
-    else window.dispatchEvent(new CustomEvent("foundry:idea", { detail: app.idea }));
+    if (app.holo) navigate({ to: "/store", search: { app: app.holo } as never });
+    else window.open(app.url, "_blank", "noopener,noreferrer");
   };
 
   const pill = (id: View, label: string) => (
@@ -242,8 +254,8 @@ export function FeaturedAppShowcase() {
               key={app.id}
               title={app.name}
               under={app.by}
-              badge={app.url ? "Published" : "Coming soon"}
-              cover={<Cover hue={app.hue} />}
+              badge={app.verified ? null : "Not verified"}
+              cover={app.cover ? <img src={app.cover} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-center" /> : <Cover hue={app.hue} />}
               keep={<Keep on={kept.includes("featured:" + app.id)} label={`Bookmark ${app.name}`} onClick={() => toggle("featured:" + app.id)} />}
               onOpen={() => take(app)}
             />
@@ -274,7 +286,9 @@ export function FeaturedAppShowcase() {
                 ? "Nothing bookmarked yet. The star on a card keeps it here."
                 : view === "mine"
                   ? "No apps yet. Describe one in the box above."
-                  : "Nothing matches that."}
+                  : view === "featured" && store.failed && !asked
+                    ? "The App Store's picks could not be read just now."
+                    : "Nothing matches that."}
             </p>
           )}
         </div>
@@ -289,6 +303,8 @@ export function FeaturedAppShowcase() {
 // state, at the address the run state answers, under the preview's own sandbox.
 type Playable = { key: string; name: string; by: string; tag: string; sentence: string; idea: string; hue: number; picture: string | null; url: string | null; appId: number | null };
 type Shelf = "all" | View;
+// What the stage holds for the moment before the store's picks arrive, when this browser has no app of its own.
+const WAITING: Playable = { key: "", name: "", by: "", tag: "", sentence: "", idea: "", hue: 0, picture: null, url: null, appId: null };
 // The floor's glass (appearance.css, home-featured): it reads over Immersive's photo and stays quiet on Dark and Light.
 const GLASS = "border border-foreground/10 bg-popover/60 backdrop-blur-[21px] backdrop-saturate-150";
 
@@ -322,16 +338,17 @@ export function TheaterPage() {
   const [reload, setReload] = useState(0);
   const stage = useRef<HTMLDivElement>(null);
 
+  const store = useFeatured();
   const mine = useMemo(() => sortAppsForShowcase(apps), [apps]);
   const thumbnails = useAppThumbnails(useMemo(() => mine.map((app) => app.id), [mine]));
   const all = useMemo<Playable[]>(
     () => [
-      ...(featuredApps as Featured[]).map((app) => ({ key: "featured:" + app.id, name: app.name, by: app.by, tag: app.tag, sentence: app.sentence, idea: app.idea, hue: app.hue, picture: null, url: app.url || null, appId: null })),
+      ...(store.apps ?? []).map((app) => ({ key: "featured:" + app.id, name: app.name, by: app.by, tag: app.tag, sentence: app.sentence, idea: "", hue: app.hue, picture: app.cover, url: app.url, appId: null })),
       ...mine.map((app) => ({ key: "app:" + app.id, name: app.name, by: "Yours", tag: "My app", sentence: "", idea: "", hue: (app.id * 47) % 360, picture: thumbnails.get(app.id) ?? null, url: null, appId: app.id })),
     ],
-    [mine, thumbnails],
+    [store.apps, mine, thumbnails],
   );
-  const current = all.find((item) => item.key === play) ?? all[0];
+  const current = all.find((item) => item.key === play) ?? all[0] ?? WAITING;
   const card = useAppCard(current.appId ?? 0);
   const { appUrl } = useCurrentAppUrl(current.appId);
   const source = current.url ?? appUrl;
@@ -345,7 +362,9 @@ export function TheaterPage() {
     setMore(false);
     navigate({ to: "/theater", search: { play: key } });
   }, [navigate]);
-  const next = useCallback(() => choose(all[(all.indexOf(current) + 1) % all.length].key), [all, current, choose]);
+  const next = useCallback(() => {
+    if (all.length) choose(all[(all.indexOf(current) + 1) % all.length].key);
+  }, [all, current, choose]);
   const full = useCallback(() => {
     if (document.fullscreenElement) void document.exitFullscreen();
     else void stage.current?.requestFullscreen();

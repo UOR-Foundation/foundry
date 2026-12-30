@@ -5,7 +5,7 @@ import path from "node:path";
 import http from "node:http";
 import { fileURLToPath } from "node:url";
 import { chromium } from "../vendor/prism/node_modules/playwright-core/index.mjs";
-import { featuredApps, featuredOnHome } from "../shell/featured-apps.mjs";
+import { featuredList } from "../shell/featured-apps.mjs";
 
 const root = fileURLToPath(new URL("../shell/", import.meta.url));
 for (const name of ["core.wasm", "assets/index.js", "manifest.json", "sw.js", "provenance.json"]) {
@@ -26,8 +26,16 @@ assert.equal(
   ).version,
   lock.packages["node_modules/playwright-core"].version,
 );
-const app = featuredApps.slice(0, featuredOnHome).find((candidate) => !candidate.url);
-assert.ok(app, "the Home keyboard journey requires an offered idea card");
+// The App Store's list, as the store publishes it, served in place of the store: one verified pick, which a card
+// opens in the App Store's window by its holo's SHA-256.
+const app = { name: "Keyboard journey", id: "ab".repeat(32) };
+const storeList = {
+  spec: "prism-app-store/featured/1",
+  store: "https://uor-foundation.github.io/prism-app-store/",
+  index: "0".repeat(64),
+  feature: 1,
+  apps: [{ name: app.name, owner: "UOR Foundation", line: "A pick for the keyboard journey", category: "Utilities", live: "https://example.org/journey/", holo: { sha256: app.id, url: "https://example.org/journey.holo" }, external: false, cover: null, icon: null }],
+};
 const types = {
   ".js": "text/javascript",
   ".mjs": "text/javascript",
@@ -71,18 +79,17 @@ let browser;
 try {
   browser = await chromium.launch({ executablePath, headless: true, args: ["--no-sandbox"] });
   const context = await browser.newContext({ serviceWorkers: "block" });
-  await context.route("**/*", (route) =>
-    new URL(route.request().url()).origin === origin ? route.continue() : route.abort(),
-  );
+  await context.route("**/*", (route) => {
+    const url = route.request().url();
+    if (url === featuredList) return route.fulfill({ contentType: "application/json", body: JSON.stringify(storeList) });
+    return new URL(url).origin === origin ? route.continue() : route.abort();
+  });
   const page = await context.newPage(),
     errors = [],
     popups = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("popup", (popup) => popups.push(popup.url()));
-  await page.addInitScript(() => {
-    window.homeIdeaOpens = [];
-    window.addEventListener("foundry:idea", (event) => window.homeIdeaOpens.push(event.detail));
-  });
+  const opened = () => new URL(page.url()).searchParams.get("app") === app.id;
   await page.goto(base);
   const card = page.getByTestId(`app-showcase-card-${app.name}`);
   const keep = card.getByRole("button", { name: `Bookmark ${app.name}`, exact: true });
@@ -100,7 +107,7 @@ try {
       await keep.focus();
       assert.equal(await keep.evaluate((element) => document.activeElement === element), true);
       await keep.press(key);
-      bookmarkOpens += await page.evaluate(() => window.homeIdeaOpens.length);
+      bookmarkOpens += opened() ? 1 : 0;
       assert.equal(bookmarkOpens, 0, `Bookmark ${key} opened the card`);
       await page.waitForFunction(
         ({ name, chosen }) =>
@@ -115,29 +122,22 @@ try {
       assert.equal(page.url(), base);
     }
   }
+  // The card opens its pick in the App Store's window, once per key, and leaves the bookmarks alone.
   for (const key of ["Enter", "Space"]) {
+    if (page.url() !== base) await page.goto(base);
+    await card.waitFor();
     await card.focus();
     assert.equal(await card.evaluate((element) => document.activeElement === element), true);
     await card.press(key);
+    await page.waitForURL((url) => url.pathname.endsWith("/store") && url.searchParams.get("app") === app.id);
     cardOpens++;
-    assert.deepEqual(
-      await page.evaluate(() => window.homeIdeaOpens),
-      Array(cardOpens).fill(app.idea),
-      `card ${key} must open exactly once`,
-    );
-    await page.waitForFunction(
-      (idea) =>
-        document
-          .querySelector('[data-testid="home-chat-input-container"] [role="textbox"]')
-          ?.innerText.trim() === idea,
-      app.idea,
-    );
-    assert.equal((await composer.innerText()).trim(), app.idea);
     assert.deepEqual(await bookmarks(), []);
   }
+  await page.goto(base);
+  await keep.waitFor();
   await keep.press("Enter");
   assert.deepEqual(await bookmarks(), [bookmarkKey]);
-  assert.equal(await page.evaluate(() => window.homeIdeaOpens.length), cardOpens);
+  assert.equal(page.url(), base, "Bookmark opened the card");
   await page.reload();
   await keep.waitFor();
   await page.waitForFunction(
@@ -151,7 +151,7 @@ try {
   await page.getByRole("button", { name: "Bookmarked", exact: true }).click();
   await keep.press("Space");
   assert.deepEqual(await bookmarks(), []);
-  assert.equal(await page.evaluate(() => window.homeIdeaOpens.length), 0);
+  assert.equal(opened(), false, "Bookmark opened the card");
   await card.waitFor({ state: "hidden" });
   assert.deepEqual(popups, []);
   assert.deepEqual(errors, []);
