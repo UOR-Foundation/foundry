@@ -1,5 +1,7 @@
 # Prism Foundry architecture
 
+Status: implemented
+
 Observed source boundaries at `c5e7ede513bbd072a697dc87138d2a6d580f42a0`. The platform, publisher and imported-history rows describe the import merged as `0ed550e388d9e9b8f7e1d5ff5ddaaf7ed310704d`.
 
 | Boundary | Canonical source |

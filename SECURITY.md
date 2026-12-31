@@ -6,8 +6,8 @@ Use the [Foundation security policy](https://github.com/UOR-Foundation/.github/b
 
 ## Response
 
-Follow Foundation coordinated disclosure and incident response. Local incident delegation is NOT_ESTABLISHED. Preserve model, runtime, host and publication trust boundaries; proof scope does not establish end-to-end security. Maintain exact-input qualification.
+The Foundation security policy is the default coordinated disclosure and incident response policy. Where local incident delegation has not been accepted, escalate through the Foundation policy; no local role is created. Preserve model, runtime, host and publication trust boundaries; proof scope does not establish end-to-end security. Maintain exact-input qualification.
 
 ## Supported versions
 
-Local supported releases and patch policy are NOT_ESTABLISHED. Do not infer production support from source, prototypes or historical proofs.
+Apply existing authenticated, published support commitments where they exist. The Foundation policy is the default security process, not an additional supported-version or patch promise. Do not infer production support from source, prototypes or historical proofs.

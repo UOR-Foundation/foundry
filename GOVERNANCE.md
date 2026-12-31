@@ -4,7 +4,7 @@ Apply the [Foundation Framework](https://github.com/UOR-Foundation/.github/blob/
 
 ## Roles
 
-Foundation Organization Owners retain final authority. The default owner is @afflom, under [D16](https://github.com/UOR-Foundation/.github/blob/main/toc/decisions.md) of the Foundation's decision log; no owner has formally accepted an appointment. Maintainer scope and independent review authority are NOT_ESTABLISHED. [MAINTAINERS.md](MAINTAINERS.md) records historical evidence, not appointments.
+Foundation Organization Owners retain final authority. The default owner is @afflom, under [D16](https://github.com/UOR-Foundation/.github/blob/main/toc/decisions.md) of the Foundation's decision log; no owner has formally accepted an appointment. Until repository-specific maintainer scope or independent review authority is explicitly recorded, route those decisions through the Foundation Organization Owners under the existing governance framework. This establishes no local appointment. [MAINTAINERS.md](MAINTAINERS.md) records historical evidence, not appointments.
 
 ## Decisions
 
@@ -12,4 +12,4 @@ Use scoped issues, PRs, exact-revision evidence and actual provider rules. Qorta
 
 ## Amendments
 
-Apply authenticated Foundation and applicable owner decisions for amendments, exceptions, escalation and retirement. Local delegation is NOT_ESTABLISHED. This alignment grants no release, publication or settings authority.
+Apply authenticated Foundation and applicable owner decisions for amendments, exceptions, escalation and retirement. Where no local delegation has been accepted, the Foundation Organization Owners retain the decision and escalation authority. This alignment grants no release, publication or settings authority.
